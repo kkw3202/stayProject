@@ -10,10 +10,10 @@
 	width: 100%;
 	min-width: 0;
 	padding: 28px 30px 36px;
-	background: #ffffff;
-	border: 1px solid #d9e5f7;
-	border-radius: 16px;
-	box-shadow: 0 5px 15px rgba(22, 59, 112, .06);
+	background: #fff;
+	border: 1px solid #e3eaf4;
+	border-radius: 14px;
+	box-shadow: 0 6px 20px rgba(20, 54, 96, .06);
 	color: #102653;
 	font-family: "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
 }

@@ -681,6 +681,12 @@ footer>p:last-child {
     margin: 0;
 }
 
+/* 상단 메뉴 눌럿을때, focus 하는 곳 css */
+#mainContent {
+    position: relative;
+    top: 50px;
+}
+
 /* 날짜 스타일 */
 .rev_right_bottom .date {
     font-size: 12px;

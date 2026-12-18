@@ -1,12 +1,15 @@
 @charset "utf-8";
 
-/* 마이페이지 > 예약확인 : 왼쪽(위 이미지 + 아래 숙소명/버튼) / 오른쪽(예약정보 표) */
+/* 마이페이지 > 예약확인 : 티켓형 레이아웃 (왼쪽 티켓 스텁 / 오른쪽 예약정보 표) */
 .myBookingList {
 	width: 100%;
 	max-width: 1180px;
 	margin: 0 auto;
-	padding: 28px 24px 36px;
+	padding: 28px 30px 36px;
 	background: #fff;
+	border: 1px solid #e3eaf4;
+	border-radius: 14px;
+	box-shadow: 0 6px 20px rgba(20, 54, 96, .06);
 	color: #102653;
 	font-family: "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
 	font-size: 14px;
@@ -28,21 +31,101 @@
 	font-weight: bold;
 }
 
-/* 왼쪽 영역 (이미지 12:8 비율 + 아래 숙소명 + 예약번호) */
+/* 대시보드 현황판 (4칸 카드형 필터 버튼) */
+.myBookingList .dashboard {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 12px;
+	margin: 0 0 24px;
+}
+
+.myBookingList .dashboard .dash_btn {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 16px 12px;
+	border: 1px solid #d5e2f6;
+	border-radius: 14px;
+	background: #f7faff;
+	color: #2c4366;
+	font-family: inherit;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.myBookingList .dashboard .dash_btn:hover {
+	background: #ebf3ff;
+	border-color: #93b5e6;
+	transform: translateY(-2px);
+}
+
+.myBookingList .dashboard .dash_label {
+	font-size: 13px;
+	font-weight: 600;
+	color: #5b7294;
+}
+
+.myBookingList .dashboard .dash_num {
+	font-size: 22px;
+	font-weight: 800;
+	color: #103b74;
+	line-height: 1.1;
+}
+
+.myBookingList .dashboard .dash_btn.active {
+	background: #174b8c;
+	border-color: #174b8c;
+	box-shadow: 0 4px 12px rgba(23, 75, 140, 0.22);
+}
+
+.myBookingList .dashboard .dash_btn.active .dash_label {
+	color: #cfe2ff;
+}
+
+.myBookingList .dashboard .dash_btn.active .dash_num {
+	color: #ffffff;
+}
+
+/* 왼쪽 티켓 영역 (이미지 12:8 비율 + 아래 숙소명 + 예약번호) */
 .myBookingList .leftBox {
+	position: relative;
 	float: left;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	width: 38%;
 	height: 336px;
-	padding: 18px 16px 18px 18px;
-	margin: 0 0 20px;
+	padding: 18px 20px;
+	margin: 0 0 22px;
 	border: 1px solid #d5e2f6;
-	border-right: 0;
-	border-radius: 16px 0 0 16px;
+	border-right: 2px dashed #b9cde8;
+	border-radius: 14px 0 0 14px;
 	background: #fff;
-	box-shadow: 0 3px 12px rgba(21, 61, 116, .06);
+}
+
+/* 티켓 위아래 반원 홈 (펀칭 효과) */
+.myBookingList .leftBox::before,
+.myBookingList .leftBox::after {
+	content: "";
+	position: absolute;
+	right: -12px;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: #fff;
+	z-index: 3;
+}
+
+.myBookingList .leftBox::before {
+	top: -12px;
+	box-shadow: inset 0 -1.5px 0 #d5e2f6;
+}
+
+.myBookingList .leftBox::after {
+	bottom: -12px;
+	box-shadow: inset 0 1.5px 0 #d5e2f6;
 }
 
 /* 12:8 비율 가로형 숙소 이미지 박스 */
@@ -51,7 +134,7 @@
 	aspect-ratio: 12 / 8;
 	max-height: 195px;
 	overflow: hidden;
-	border-radius: 12px;
+	border-radius: 10px;
 	background: #edf2f9;
 }
 
@@ -97,13 +180,13 @@
 	display: inline-block;
 	padding: 2px 9px;
 	border-radius: 14px;
-	background: #e3eeff;
+	background: #d5e6ff;
 	color: #17498a;
 	font-size: 12px;
 	font-weight: 600;
 }
 
-/* 숙소명 아래 예약번호 강조 영역 */
+/* 숙소명 아래 예약번호 영역 */
 .myBookingList .accNumber {
 	display: flex;
 	align-items: baseline;
@@ -111,13 +194,13 @@
 	margin-top: 6px;
 	padding: 7px 12px;
 	border-radius: 8px;
-	background: #f4f8ff;
+	background: #ffffff;
 }
 
 .myBookingList .acc_number_label {
 	font-size: 12px;
 	font-weight: 600;
-	color: #7a8fa8;
+	color: #6b819e;
 	white-space: nowrap;
 }
 
@@ -128,7 +211,7 @@
 	letter-spacing: 0.5px;
 }
 
-/* 우측 상세 표 첫 번째 행(예약자) 내부 가로 정렬 (td 표 셀 구조 유지) */
+/* 우측 상세 표 첫 번째 행(예약자) 내부 가로 정렬 */
 .myBookingList .booker_row {
 	display: flex;
 	justify-content: space-between;
@@ -141,7 +224,7 @@
 	margin-left: auto;
 }
 
-/* 우측 상단 깔끔한 코랄 레드 아웃라인 버튼 */
+/* 예매 취소 버튼 */
 .myBookingList .cancel_btn {
 	height: 26px;
 	padding: 0 11px;
@@ -162,21 +245,20 @@
 	border-color: #c94a62;
 }
 
-/* 오른쪽 예약 상세 정보 표 (왼쪽 박스와 높이 정확히 일치) */
+/* 오른쪽 예약 상세 정보 표 */
 .myBookingList .myBooking_table {
 	float: left;
 	width: 62%;
 	height: 336px;
-	margin: 0 0 20px;
-	padding: 16px 18px 16px 12px;
+	margin: 0 0 22px;
+	padding: 16px 20px 16px 18px;
 	border: 1px solid #d5e2f6;
 	border-left: 0;
-	border-radius: 0 16px 16px 0;
+	border-radius: 0 14px 14px 0;
 	background: #fff;
 	border-spacing: 0;
 	border-collapse: separate;
 	table-layout: fixed;
-	box-shadow: 3px 3px 12px rgba(21, 61, 116, .06);
 }
 
 .myBookingList .myBooking_table th,
@@ -230,7 +312,7 @@
 }
 
 .myBookingList .book_ing {
-	background: #2587d7;
+	background: #1d6fd6;
 }
 
 .myBookingList .book_expire {
@@ -242,67 +324,126 @@
 }
 
 /* =========================================================
-   상태별 카드 전체 대비 스타일 (예약중 강조 vs 만료/취소 톤 다운)
+   상태별 티켓 색상 스타일 (예약중 블루 / 취소 로즈그레이 / 만료 그레이)
    ========================================================= */
 
-/* 1. 살아있는 예약 (예약중): 선명한 파란 테두리 + 은은한 입체감으로 강조 */
+/* 1. 예약중 (살아있는 블루 티켓) */
 .myBookingList .leftBox.live_ticket {
-	border-color: #9dc0f0;
-	box-shadow: 0 4px 16px rgba(22, 86, 162, 0.10);
+	background: #eaf3ff;
+	border: 1.5px solid #6fa4e8;
+	border-right: 2px dashed #6fa4e8;
+}
+
+.myBookingList .leftBox.live_ticket::before {
+	box-shadow: inset 0 -1.5px 0 #6fa4e8;
+}
+
+.myBookingList .leftBox.live_ticket::after {
+	box-shadow: inset 0 1.5px 0 #6fa4e8;
 }
 
 .myBookingList .myBooking_table.live_ticket {
-	border-color: #9dc0f0;
-	box-shadow: 4px 4px 16px rgba(22, 86, 162, 0.10);
+	background: #f8fbff;
+	border: 1.5px solid #6fa4e8;
+	border-left: 0;
 }
 
-/* 2. 기간만료 / 예약취소 카드: 왼쪽·오른쪽 전체 톤 다운 */
-.myBookingList .leftBox.cancel_ticket,
-.myBookingList .leftBox.over_ticket,
-.myBookingList .myBooking_table.cancel_ticket,
+.myBookingList .myBooking_table.live_ticket th.label {
+	background: #e1eeff;
+	color: #123e7d;
+}
+
+.myBookingList .myBooking_table.live_ticket th,
+.myBookingList .myBooking_table.live_ticket td {
+	border-bottom-color: #d6e6fb;
+}
+
+/* 2. 예약취소 (연한 로즈그레이 티켓 + 취소선) */
+.myBookingList .leftBox.cancel_ticket {
+	background: #f7f0f2;
+	border: 1px solid #e3cdd3;
+	border-right: 2px dashed #d6b8c1;
+}
+
+.myBookingList .leftBox.cancel_ticket::before {
+	box-shadow: inset 0 -1px 0 #e3cdd3;
+}
+
+.myBookingList .leftBox.cancel_ticket::after {
+	box-shadow: inset 0 1px 0 #e3cdd3;
+}
+
+.myBookingList .myBooking_table.cancel_ticket {
+	background: #fcf9fa;
+	border: 1px solid #e3cdd3;
+	border-left: 0;
+}
+
+.myBookingList .leftBox.cancel_ticket .acc_number_data,
+.myBookingList .myBooking_table.cancel_ticket .total_price {
+	text-decoration: line-through;
+	color: #9e7c84;
+}
+
+/* 3. 기간만료 (차분한 그레이 티켓) */
+.myBookingList .leftBox.over_ticket {
+	background: #eef2f6;
+	border: 1px solid #d6dee8;
+	border-right: 2px dashed #c5d0dd;
+}
+
+.myBookingList .leftBox.over_ticket::before {
+	box-shadow: inset 0 -1px 0 #d6dee8;
+}
+
+.myBookingList .leftBox.over_ticket::after {
+	box-shadow: inset 0 1px 0 #d6dee8;
+}
+
 .myBookingList .myBooking_table.over_ticket {
-	background: #f3f6fa;
-	border-color: #dce4ef;
-	box-shadow: none;
+	background: #f6f8fa;
+	border: 1px solid #d6dee8;
+	border-left: 0;
 }
 
-/* 사진도 차분하게 톤 다운 (흑백 살짝 + 명도 낮춤) */
+/* 만료 / 취소 공통 톤 다운 */
 .myBookingList .leftBox.cancel_ticket .imageBox img,
 .myBookingList .leftBox.over_ticket .imageBox img {
-	filter: grayscale(45%) brightness(0.82);
+	filter: grayscale(85%) brightness(0.88);
+	opacity: 0.8;
 }
 
-/* 왼쪽 숙소명 · 타입 · 예약번호 흐리게 */
 .myBookingList .leftBox.cancel_ticket .accName .data,
 .myBookingList .leftBox.over_ticket .accName .data,
-.myBookingList .leftBox.cancel_ticket .acc_number_data,
 .myBookingList .leftBox.over_ticket .acc_number_data {
-	color: #6b7a90;
+	color: #717f94;
 }
 
 .myBookingList .leftBox.cancel_ticket .accType,
 .myBookingList .leftBox.over_ticket .accType {
-	background: #e4eaf2;
-	color: #6b7a90;
+	background: #e1e7ef;
+	color: #717f94;
 }
 
 .myBookingList .leftBox.cancel_ticket .accNumber,
 .myBookingList .leftBox.over_ticket .accNumber {
-	background: #e9eef5;
+	background: rgba(255, 255, 255, 0.7);
 }
 
-/* 오른쪽 테이블 라벨 & 데이터 톤 다운 */
-.myBookingList .myBooking_table.cancel_ticket th.label,
+.myBookingList .myBooking_table.cancel_ticket th.label {
+	background: #efe5e8;
+	color: #7b5f67;
+}
+
 .myBookingList .myBooking_table.over_ticket th.label {
-	background: #e7edf5;
-	color: #5f6f85;
+	background: #e6ecf3;
+	color: #647388;
 }
 
 .myBookingList .myBooking_table.cancel_ticket td.data,
 .myBookingList .myBooking_table.over_ticket td.data,
-.myBookingList .myBooking_table.cancel_ticket .total_price,
 .myBookingList .myBooking_table.over_ticket .total_price {
-	color: #7b889c;
+	color: #828fa3;
 }
 
 /* 다음 예약 카드는 반드시 새 줄에서 시작 */
@@ -359,79 +500,47 @@
 		width: 100%;
 		height: auto;
 		margin: 0;
-		border: 1px solid #d5e2f6;
-		box-shadow: none;
+	}
+	.myBookingList .leftBox::before,
+	.myBookingList .leftBox::after {
+		display: none;
 	}
 	.myBookingList .leftBox {
-		border-bottom: 0;
 		border-radius: 14px 14px 0 0;
+		border-right-style: solid;
+		border-bottom: 2px dashed #b9cde8;
+	}
+	.myBookingList .leftBox.live_ticket {
+		border-right: 1.5px solid #6fa4e8;
+		border-bottom: 2px dashed #6fa4e8;
+	}
+	.myBookingList .leftBox.cancel_ticket {
+		border-right: 1px solid #e3cdd3;
+		border-bottom: 2px dashed #d6b8c1;
+	}
+	.myBookingList .leftBox.over_ticket {
+		border-right: 1px solid #d6dee8;
+		border-bottom: 2px dashed #c5d0dd;
 	}
 	.myBookingList .imageBox {
 		max-height: 220px;
 	}
 	.myBookingList .myBooking_table {
 		margin-bottom: 20px;
-		border-top: 0;
 		border-radius: 0 0 14px 14px;
+		border-top: 0;
+		border-left-width: 1px;
+		border-left-style: solid;
 	}
-}
-
-/* 대시보드 현황판 (4칸 카드형 필터 버튼) */
-.myBookingList .dashboard {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	gap: 12px;
-	margin: 0 0 24px;
-}
-
-.myBookingList .dashboard .dash_btn {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 6px;
-	padding: 16px 12px;
-	border: 1px solid #d5e2f6;
-	border-radius: 14px;
-	background: #f7faff;
-	color: #2c4366;
-	font-family: inherit;
-	cursor: pointer;
-	transition: all 0.2s ease;
-}
-
-.myBookingList .dashboard .dash_btn:hover {
-	background: #ebf3ff;
-	border-color: #93b5e6;
-	transform: translateY(-2px);
-}
-
-.myBookingList .dashboard .dash_label {
-	font-size: 13px;
-	font-weight: 600;
-	color: #5b7294;
-}
-
-.myBookingList .dashboard .dash_num {
-	font-size: 22px;
-	font-weight: 800;
-	color: #103b74;
-	line-height: 1.1;
-}
-
-/* 선택(활성화)된 대시보드 버튼 */
-.myBookingList .dashboard .dash_btn.active {
-	background: #174b8c;
-	border-color: #174b8c;
-	box-shadow: 0 4px 12px rgba(23, 75, 140, 0.22);
-}
-
-.myBookingList .dashboard .dash_btn.active .dash_label {
-	color: #cfe2ff;
-}
-
-.myBookingList .dashboard .dash_btn.active .dash_num {
-	color: #ffffff;
+	.myBookingList .myBooking_table.live_ticket {
+		border-left: 1.5px solid #6fa4e8;
+	}
+	.myBookingList .myBooking_table.cancel_ticket {
+		border-left: 1px solid #e3cdd3;
+	}
+	.myBookingList .myBooking_table.over_ticket {
+		border-left: 1px solid #d6dee8;
+	}
 }
 
 @media screen and (max-width: 640px) {

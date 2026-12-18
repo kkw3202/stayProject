@@ -1,59 +1,72 @@
 @charset "utf-8";
 /* ============================================================
-   객실 상세정보 모달 전용
-   - 큰 이미지(.big_room_images)는 자리만 확보 (스크립트로 나중에 채움)
-   - 썸네일 4장 / 우측 정보 / 하단 편의시설·환불규정
-   - about_room: 높이 소폭 증가 + info_title 너비 유동적 (공백 제거)
-   SVG 경로는 style/acc_info.css 기준 ../image/ 입니다.
+   객실 상세정보 모달 전용 (배경/모달 분리 + 정중앙 배치 + 가독성 개선)
+   SVG 경로는 style/acc_info_modal_legacy.css 기준 ../image/ 입니다.
    ============================================================ */
 section > .contaier .modal_background,
-section > .contaier .modal_background * { box-sizing: border-box; }
+section > .contaier .modal_roomInfo,
+section > .contaier .modal_roomInfo * {
+  box-sizing: border-box;
+}
 
+/* 어두운 배경 (클릭 시 모달 닫힘) */
 section > .contaier .modal_background {
   display: none;
   position: fixed;
-  left: 0; top: 0;
-  width: 100%; height: 100%;
-  z-index: 99999;
-  overflow-y: auto;
-  padding: 28px 16px;
-  background: rgba(17, 29, 51, .78);
-  text-align: center;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 99990;
+  background: rgba(17, 29, 51, .75);
 }
-section > .contaier .modal_background.is-open { display: block; }
 
-section > .contaier .modal_roomInfo.noShow { display: none !important; }
+section > .contaier .modal_background.is-open {
+  display: block;
+}
 
+section > .contaier .modal_roomInfo.noShow {
+  display: none !important;
+}
+
+/* 하얀 모달창 (배경 위 화면 정중앙 고정) */
 section > .contaier .modal_roomInfo {
   display: block;
-  position: relative;
-  width: 860px;
-  max-width: 100%;
-  margin: 0 auto 28px;
-  padding: 70px 26px 22px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 99999;
+  width: 920px;
+  max-width: calc(100% - 32px);
+  max-height: 90vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 82px 30px 28px;
   background: #fff;
   border: 0;
   border-radius: 16px;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, .32);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .35);
   text-align: left;
   font-family: 'Malgun Gothic', '맑은 고딕', Arial, sans-serif;
   color: #102e61;
-  overflow: hidden;
 }
 
 /* 상단 파란 제목줄 */
 section > .contaier .modal_roomInfo:before {
-  content: '객실상세정보';
+  content: '객실 상세정보';
   position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 56px;
-  line-height: 56px;
-  padding-left: 78px;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  line-height: 60px;
+  padding-left: 74px;
   color: #fff;
   font-size: 20px;
   font-weight: 700;
   background: #0e448f;
-  border-radius: 14px 14px 0 0;
+  border-radius: 16px 16px 0 0;
   letter-spacing: -0.3px;
 }
 
@@ -61,8 +74,10 @@ section > .contaier .modal_roomInfo:before {
 section > .contaier .modal_roomInfo:after {
   content: '';
   position: absolute;
-  left: 26px; top: 12px;
-  width: 32px; height: 32px;
+  left: 28px;
+  top: 14px;
+  width: 32px;
+  height: 32px;
   background: url('../image/icon-bed.svg') center center no-repeat;
   background-size: 32px 32px;
   filter: brightness(0) invert(1);
@@ -71,38 +86,42 @@ section > .contaier .modal_roomInfo:after {
 /* 닫기 버튼 */
 section > .contaier .modal_roomInfo > button:first-child {
   position: absolute;
-  right: 14px; top: 9px;
+  right: 16px;
+  top: 11px;
   z-index: 2;
-  width: 38px; height: 38px;
+  width: 38px;
+  height: 38px;
   border: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent url('../image/icon-close.svg') center no-repeat;
   background-size: 24px 24px;
   color: transparent;
   font-size: 0;
   cursor: pointer;
 }
+
 section > .contaier .modal_roomInfo > button:first-child:hover {
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.18);
 }
 
-/* 이미지 영역 래퍼 */
+/* 좌측 이미지 영역 래퍼 */
 section > .contaier .modal_roomInfo .room_images_wrap {
   float: left;
-  width: 53%;
-  margin: 0 0 30px;
+  width: 54%;
+  margin: 0 0 22px;
 }
 
-/* 좌측 큰 이미지 자리 (스크립트로 채울 예정, 빈 상태로 높이만 확보) */
+/* 좌측 큰 이미지 */
 section > .contaier .modal_roomInfo .big_room_images {
   display: block;
   width: 100%;
-  height: 210px;
-  margin: 0 0 8px;
+  height: 260px;
+  margin: 0 0 10px;
   border-radius: 12px;
   overflow: hidden;
   background: #edf3fa;
 }
+
 section > .contaier .modal_roomInfo .big_room_images img {
   display: block;
   width: 100%;
@@ -126,32 +145,34 @@ section > .contaier .modal_roomInfo .room_images img {
   flex: 1 1 0;
   min-width: 0;
   width: auto;
-  height: 68px;
+  height: 74px;
   margin: 0;
   object-fit: cover;
+  border: 2px solid transparent;
   border-radius: 8px;
   background: #edf3fa;
   cursor: pointer;
-  transition: border-color .2s ease;
+  transition: border-color .2s ease, opacity .2s ease;
 }
 
-section > .contaier .modal_roomInfo .room_images img:first-child {
-  border-color: none;
+section > .contaier .modal_roomInfo .room_images img:hover {
+  border-color: #0e448f;
+  opacity: 0.9;
 }
 
 /* 우측 객실명 */
 section > .contaier .modal_roomInfo .room_name {
   float: right;
-  width: 44%;
-  margin: 0 0 10px;
+  width: 43%;
+  margin: 0 0 14px;
 }
 
 section > .contaier .modal_roomInfo .room_name h5 {
   margin: 0;
-  padding-left: 40px;
-  min-height: 32px;
-  line-height: 32px;
-  font-size: 22px;
+  padding-left: 38px;
+  min-height: 36px;
+  line-height: 36px;
+  font-size: 23px;
   font-weight: 700;
   color: #0d3676;
   background: url('../image/icon-bed.svg') left center no-repeat;
@@ -161,18 +182,18 @@ section > .contaier .modal_roomInfo .room_name h5 {
   text-overflow: ellipsis;
 }
 
-/* 우측 객실 상세 정보 - 높이 소폭 증가 + info_title 너비 유동적 */
-
-
-section > .contaier .modal_roomInfo .about_room h6 { display: none; }
+/* 우측 객실 상세 정보 */
+section > .contaier .modal_roomInfo .about_room h6 {
+  display: none;
+}
 
 section > .contaier .modal_roomInfo .about_room {
   float: right;
   clear: right;
-  width: 44%;
-  margin: 0 0 12px;
+  width: 43%;
+  margin: 0 0 22px;
   border: 1px solid #d4e2f6;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   background: #fff;
 }
@@ -181,18 +202,17 @@ section > .contaier .modal_roomInfo .about_room span {
   display: flex;
   align-items: center;
   float: left;
-  min-height: 60px;
-  padding: 10px 14px;
+  min-height: 98px;
+  padding: 12px 14px;
   border-bottom: 1px solid #d9e5f5;
-  font-size: 13px;
-  line-height: 1.45;
-  margin-bottom: 5px;
-  margin-top: 5px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin: 0;
 }
 
 section > .contaier .modal_roomInfo .about_room .info_title {
   clear: left;
-  width: 45%;
+  width: 44%;
   padding-left: 38px;
   font-weight: 700;
   color: #123c7e;
@@ -201,11 +221,18 @@ section > .contaier .modal_roomInfo .about_room .info_title {
 }
 
 section > .contaier .modal_roomInfo .about_room .info_title + span {
-  width: 55%;
+  width: 56%;
   color: #17263f;
   background: #fff;
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+/* 마지막 가격 강조 */
+section > .contaier .modal_roomInfo .about_room span:last-child {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0e448f;
 }
 
 section > .contaier .modal_roomInfo .about_room span:nth-last-child(-n+2) {
@@ -215,28 +242,32 @@ section > .contaier .modal_roomInfo .about_room span:nth-last-child(-n+2) {
 /* 아이콘 */
 section > .contaier .modal_roomInfo .about_room .info_title:nth-of-type(1) {
   background: #eaf2ff url('../image/icon-calendar.svg') 12px center no-repeat;
-  background-size: 17px 17px;
+  background-size: 18px 18px;
 }
+
 section > .contaier .modal_roomInfo .about_room .info_title:nth-of-type(3) {
   background: #eaf2ff url('../image/icon-people.svg') 12px center no-repeat;
-  background-size: 17px 17px;
+  background-size: 18px 18px;
 }
+
 section > .contaier .modal_roomInfo .about_room .info_title:nth-of-type(5) {
   background: #eaf2ff url('../image/icon-price.svg') 12px center no-repeat;
-  background-size: 17px 17px;
+  background-size: 18px 18px;
 }
 
 /* float 방해 방지 */
-section > .contaier .modal_roomInfo > br { display: none; }
+section > .contaier .modal_roomInfo > br {
+  display: none;
+}
 
 /* 하단 편의시설 / 취소 및 환불 규정 */
 section > .contaier .modal_roomInfo .additionalInfo_room {
   clear: both;
   position: relative;
-  margin-top: 20px;
+  margin-top: 8px;
   padding: 0;
   border: 1px solid #cbdcf7;
-  border-radius: 11px;
+  border-radius: 12px;
   background: #fff;
   overflow: hidden;
   font-size: 0;
@@ -245,19 +276,19 @@ section > .contaier .modal_roomInfo .additionalInfo_room {
 section > .contaier .modal_roomInfo .additionalInfo_room h6 {
   display: inline-block;
   width: 22%;
-  min-height: 48px;
+  min-height: 54px;
   margin: 0;
-  padding: 14px 10px 12px 40px;
+  padding: 16px 10px 14px 42px;
   vertical-align: top;
   background: #e7f0ff;
   color: #12428b;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 700;
   line-height: 1.4;
 }
 
 section > .contaier .modal_roomInfo .additionalInfo_room h6:first-child {
-  background: #e7f0ff url('../image/icon-amenity.svg') 12px 15px no-repeat;
+  background: #e7f0ff url('../image/icon-amenity.svg') 14px 17px no-repeat;
   background-size: 20px 20px;
 }
 
@@ -265,17 +296,18 @@ section > .contaier .modal_roomInfo .additionalInfo_room h6:nth-of-type(2) {
   display: block;
   float: left;
   clear: left;
-  min-height: 96px;
-  background: #e7f0ff url('../image/icon-refund.svg') 12px 15px no-repeat;
+  min-height: 108px;
+  background: #e7f0ff url('../image/icon-refund.svg') 14px 17px no-repeat;
   background-size: 20px 20px;
 }
 
 section > .contaier .modal_roomInfo .additionalInfo_room > span {
   display: inline-block;
   vertical-align: top;
-  font-size: 12.5px;
-  line-height: 1.5;
-  padding: 13px 12px;
+  min-height: 54px;
+  font-size: 14px;
+  line-height: 1.55;
+  padding: 15px 14px;
   color: #263750;
   border-bottom: 1px solid #d7e3f5;
 }
@@ -303,10 +335,16 @@ section > .contaier .modal_roomInfo .additionalInfo_room h6:nth-of-type(2) ~ spa
   color: #12804b;
 }
 
-/* 반응형 */
+section > .contaier .modal_roomInfo .additionalInfo_room > span:nth-last-child(-n+2) {
+  border-bottom: 0;
+}
+
+/* 반응형 (모바일) */
 @media screen and (max-width: 720px) {
   section > .contaier .modal_roomInfo {
-    padding: 66px 14px 18px;
+    width: calc(100% - 24px);
+    max-height: 88vh;
+    padding: 72px 16px 20px;
   }
 
   section > .contaier .modal_roomInfo .room_images_wrap,
@@ -317,35 +355,33 @@ section > .contaier .modal_roomInfo .additionalInfo_room h6:nth-of-type(2) ~ spa
   }
 
   section > .contaier .modal_roomInfo .big_room_images {
-    height: 180px;
+    height: 200px;
   }
 
   section > .contaier .modal_roomInfo .room_images img {
-    height: 60px;
+    height: 62px;
   }
 
   section > .contaier .modal_roomInfo .room_name {
     margin: 14px 0 10px;
   }
 
-  section > .contaier .modal_roomInfo .about_room {
-    grid-template-columns: max-content 1fr;
-  }
-
   section > .contaier .modal_roomInfo .about_room span {
-    min-height: 50px;
+    min-height: 54px;
+    font-size: 13.5px;
   }
 
-  section > .contaier .modal_roomInfo .additionalInfo_room h6 {
+  section > .contaier .modal_roomInfo .additionalInfo_room h6,
+  section > .contaier .modal_roomInfo .additionalInfo_room h6:nth-of-type(2) {
+    float: none;
     width: 100%;
     min-height: 0;
     display: block;
   }
 
-  section > .contaier .modal_roomInfo .additionalInfo_room h6:nth-of-type(2) {
-    float: none;
-    width: 100%;
+  section > .contaier .modal_roomInfo .additionalInfo_room > span {
     min-height: 0;
+    font-size: 13px;
   }
 
   section > .contaier .modal_roomInfo .additionalInfo_room > .info_title,

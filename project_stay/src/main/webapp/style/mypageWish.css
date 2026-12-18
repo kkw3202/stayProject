@@ -8,8 +8,11 @@
 .boardWrap {
 	width: 100%;
 	min-width: 0;
-	padding: 28px 30px 34px;
+	padding: 28px 30px 36px;
 	background: #fff;
+	border: 1px solid #e3eaf4;
+	border-radius: 14px;
+	box-shadow: 0 6px 20px rgba(20, 54, 96, .06);
 	color: #10254e;
 	font-family: 'Malgun Gothic', '맑은 고딕', Arial, sans-serif;
 }

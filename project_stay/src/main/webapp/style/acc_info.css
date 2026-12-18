@@ -1,11 +1,11 @@
 @charset "utf-8";
 
 /* 머물:多 숙소 상세페이지 — 기존 JSP 클래스 이름 유지 */
-section>.contaier { -
-	-detail-navy: #102b59; -
-	-detail-blue: #15549a; -
-	-detail-line: #d6e3f3; -
-	-detail-muted: #63748d;
+section>.contaier { 
+	--detail-navy: #102b59; 
+	--detail-blue: #15549a; 
+	--detail-line: #d6e3f3; 
+	--detail-muted: #63748d;
 	color: var(- -detail-navy);
 }
 

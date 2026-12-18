@@ -84,23 +84,43 @@
 	box-shadow: inset 3px 0 0 #1b5ba9;
 }
 
+/* 오른쪽 내 정보 전용 CSS: 중복 선언 제거 후 통일 */
+.userInfo_wrap, .userInfo_wrap * {
+	box-sizing: border-box;
+}
+
 .userInfo_wrap {
+	position: relative;
 	flex: 1 1 auto;
 	min-width: 0;
-	padding: 34px 38px 38px;
+	padding: 28px 30px 36px;
 	background: #fff;
 	border: 1px solid #e3eaf4;
 	border-radius: 14px;
 	box-shadow: 0 6px 20px rgba(20, 54, 96, .06);
+	color: #0b285c;
+	font-family: "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
 }
 
 .userInfo_wrap h3 {
-	margin: 0 0 26px;
-	padding: 0 0 0 15px;
-	border-left: 4px solid #1856a1;
-	font-size: 24px;
-	line-height: 1.4;
-	color: #10264b;
+	position: relative;
+	margin: 0 0 28px;
+	padding-left: 21px;
+	border-left: 0;
+	color: #0d2859;
+	font-size: 26px;
+	line-height: 1.35;
+	font-weight: bold;
+}
+
+.userInfo_wrap h3:before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 5px;
+	height: 33px;
+	background: #1656a2;
 }
 
 .myinfo_table {
@@ -202,43 +222,9 @@
 	}
 }
 
-/* 오른쪽 내 정보 전용 CSS: 기존 왼쪽 메뉴 스타일은 수정하지 않습니다. */
-.userInfo_wrap, .userInfo_wrap * {
-	box-sizing: border-box;
-}
 
-.userInfo_wrap {
-	position: relative;
-	flex: 1 1 auto;
-	min-width: 0;
-	padding: 22px 20px 28px;
-	background: #f8fbff;
-	border: 1px solid #dce8fa;
-	border-radius: 16px;
-	box-shadow: 0 6px 22px rgba(24, 65, 125, .07);
-	color: #0b285c;
-	font-family: "Malgun Gothic", "맑은 고딕", Arial, sans-serif;
-}
 
-.userInfo_wrap h3 {
-	margin: 0 0 34px;
-	padding-left: 17px;
-	border-left: 6px solid #104b9c;
-	color: #09285b;
-	font-size: 27px;
-	line-height: 1.2;
-	font-weight: bold;
-}
 
-.userInfo_wrap h3:after {
-	content: "내 계정 정보를 확인하고 관리할 수 있습니다.";
-	display: block;
-	margin: 8px 0 0;
-	font-size: 13px;
-	line-height: 1.4;
-	font-weight: normal;
-	color: #65748e;
-}
 /* 기존 table/tbody 구조 유지: 두 tbody를 좌우 영역으로 사용 */
 .userInfo_wrap .myinfo_table {
 	display: block;

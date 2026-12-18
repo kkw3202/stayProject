@@ -9,15 +9,15 @@
 	<div class="contaier">
 		<c:set var="pdto" value="${pdto }"/>
 		<c:set var="rdto_arr" value="${rdto_arr }"/>
-		<div class="top_image_wrap" onclick="image_modal_open"> <!-- 클릭시 이미지 전체 모아보기 모달 열리게 스크립트 -->
+		<div class="top_image_wrap"> 
 			<div class="acc_img" >
-				<img alt="전경 이미지" src="${pdto.acc_img}">
+				<img alt="전경 이미지" src="${pdto.acc_img}" class="mainPicture">
 			</div>
 			<div class="room_img">
-				<img alt="상세 이미지1" src="${rdto_arr[0].room_img1}">
-				<img alt="상세 이미지2" src="${rdto_arr[0].room_img2}">
-				<img alt="상세 이미지3" src="${rdto_arr[0].room_img3}">
-				<img alt="상세 이미지4" src="${rdto_arr[0].room_img4}">
+				<img alt="상세 이미지1" src="${rdto_arr[0].room_img1}" class="pictor">
+				<img alt="상세 이미지2" src="${rdto_arr[0].room_img2}" class="pictor">
+				<img alt="상세 이미지3" src="${rdto_arr[0].room_img3}" class="pictor">
+				<img alt="상세 이미지4" src="${rdto_arr[0].room_img4}" class="pictor">
 			</div>
 		</div>
 		<div class="about_acc">
@@ -45,7 +45,8 @@
 				<c:forEach var="rdto" items="${rdto_arr }" varStatus="status">
 					<form class="room_card" action="bookingProc.do" method="get"> <!-- 결재 화면으로 이동하게 해야함. -->
 						<div class="room_img1">
-							<img alt="방 대표 이미지" src="${rdto.room_img1 }">
+							<%-- 26년 12월 18일 수정 / 객실 이미지만 눌러도ㅣ, 상세정보 나오게 하기 --%>	
+							<img alt="방 대표 이미지" src="${rdto.room_img1 }" style="cursor: pointer;">
 						</div>
 						<h6>${rdto.room_name }</h6>
 						<p class="room_modal" onclick="show_modal(${status.count-1})">상세정보 ></p> <!-- 클릭 시 숙소 상세 모달 창 띄워야함! -->
@@ -76,38 +77,39 @@
 						<input type="hidden" value="${rdto.room_info }" name="room_info">
 						<input type="hidden" value="${rdto.room_price }" name="room_price">
 					</form>
-					<div class="modal_background" onclick="add_noShow(${status.count-1})">
-						<div class="modal_roomInfo noShow">
-							<button type="button" onclick="add_noShow(${status.count-1})">X</button> 
-							<div class="room_name">
-								<h5>${rdto.room_name }</h5>
+					<%-- 모달 배경과 모달을 분리하기 --%>
+					<div class="modal_background" onclick="add_noShow(${status.count-1})"></div>
+					<%-- 모달창 --%>
+					<div class="modal_roomInfo noShow">
+						<button type="button" onclick="add_noShow(${status.count-1})">X</button> 
+						<div class="room_name">
+							<h5>${rdto.room_name }</h5>
+						</div>
+						<div class="room_images_wrap">
+							<div class="big_room_images"><img alt="큰 이미지" src="${rdto.room_img1}"></div>
+							<div class="room_images">
+								<c:forEach begin="1" end="4" var="i">
+									<c:set var="imgKey" value="room_img${i}"/>
+									<img alt="객실 이미지" src="${rdto[imgKey]}" class="room_image">
+								</c:forEach>
 							</div>
-							<div class="room_images_wrap">
-								<div class="big_room_images"><img alt="큰 이미지" src="${rdto.room_img1}"></div>
-								<div class="room_images">
-									<c:forEach begin="1" end="4" var="i">
-										<c:set var="imgKey" value="room_img${i}"/>
-										<img alt="객실 이미지" src="${rdto[imgKey]}" class="room_image">
-									</c:forEach>
-								</div>
-							</div>
-							<div class="about_room">
-								<h6>객실 정보</h6>
-								<span class="info_title">숙박 </span><span>| 체크인 ${prt_book_checkin_date }<br/>| 체크아웃 ${prt_book_checkout_date }</span>
-								<span class="info_title">숙박 인수 </span><span>| ${rdto.room_capacity }명</span>
-								<span class="info_title">하루 머무는 가격 </span><span>| ${rdto.prt_room_price }원</span>
-							</div>
-							
-							<br/>
-							
-							<div class="additionalInfo_room">
-								<h6>편의시설</h6>
-								<span class="info_title">편의시설 </span><span>| ${rdto.room_amenity }</span>
-	
-								<h6>취소 및 환불 규정</h6>
-								<span class="info_title">무료 취소</span><span>| 체크인 기준 3일 전 18:00까지: 100% 환불</span>
-								<span class="info_title">환불 불가 </span><span>| 체크인 당일 23:59까지 및 노쇼 시: 환불불가</span>
-							</div>
+						</div>
+						<div class="about_room">
+							<h6>객실 정보</h6>
+							<span class="info_title">숙박 </span><span>| 체크인 ${prt_book_checkin_date }<br/>| 체크아웃 ${prt_book_checkout_date }</span>
+							<span class="info_title">숙박 인수 </span><span>| ${rdto.room_capacity }명</span>
+							<span class="info_title">하루 머무는 가격 </span><span>| ${rdto.prt_room_price }원</span>
+						</div>
+						
+						<br/>
+						
+						<div class="additionalInfo_room">
+							<h6>편의시설</h6>
+							<span class="info_title">편의시설 </span><span>| ${rdto.room_amenity }</span>
+
+							<h6>취소 및 환불 규정</h6>
+							<span class="info_title">무료 취소</span><span>| 체크인 기준 3일 전 18:00까지: 100% 환불</span>
+							<span class="info_title">환불 불가 </span><span>| 체크인 당일 23:59까지 및 노쇼 시: 환불불가</span>
 						</div>
 					</div>
 				</c:forEach>
@@ -152,11 +154,32 @@
 				item.addEventListener('mouseenter', ()=>{
 					big_room_images[num].src = item.src;
 				});
+				// 모바일 터치할시 이벤트 작동 (26년 12월 18일 수정)
+				item.addEventListener('click', ()=>{
+					big_room_images[num].src = item.src;
+				});
 			});
 		}
 		
+		// 메인 사진 이미지 swap방식 (26년 12월 18일 수정)
+		let mainPic = document.querySelector('.mainPicture');
+		let subPic = document.querySelectorAll('.pictor');
 		
-	
-
+		for(let i = 0; i<subPic.length; i++){
+			subPic[i].addEventListener('click',()=>{
+				let tmp = mainPic.getAttribute('src');
+				mainPic.setAttribute('src',subPic[i].getAttribute('src'));
+				subPic[i].setAttribute('src',tmp);
+			});
+		}
+		
+		// 모달 창 닫힘현상 수정 (26년 12월 18일 수정)
+		let roomCardImgs = document.querySelectorAll('.room_img1 img');
+		for(let i = 0; i<roomCardImgs.length; i++){
+			roomCardImgs[i].addEventListener('click',()=>{
+				show_modal(i);
+			});
+		}
+		
 	</script>
 </section>

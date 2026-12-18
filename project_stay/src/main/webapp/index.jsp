@@ -13,6 +13,8 @@
 <body>
 	<div class="container">
 		<jsp:include page="header.jsp" />
+		<%-- 상단 메뉴 클릭시, #을통해, (mainContent)로 focus 하기 - 26년 12월 18일 수정 --%>
+		<div id="mainContent"></div>
 		<c:set var="sectionMain" value="index_sectionProc.do"></c:set>
 		<c:set var="section" value="${param.section }"></c:set>
 		<c:choose>

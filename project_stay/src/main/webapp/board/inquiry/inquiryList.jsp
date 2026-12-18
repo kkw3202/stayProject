@@ -58,7 +58,7 @@
 					<c:choose>
 						<%-- 1. 로그인 안 한 경우 => 경고문 + 로그인 페이지로 이동 --%>
 						<c:when test="${empty sessionScope.user_email}">
-							<a href="javascript:alert('로그인이 필요합니다.'); location.href='index.jsp?section=user/loginForm.jsp'">${ilist.inq_title}</a>
+							<a href="javascript:alert('로그인이 필요합니다.'); location.href='index.jsp?section=user/loginForm.jsp#mainContent'">${ilist.inq_title}</a>
 						</c:when>
 				
 						<%-- 2. 관리자이거나 글 작성자 본인인 경우 --%>
