@@ -706,6 +706,136 @@ footer>p:last-child {
   user-select: none;
 }
 
+/* 검색바만 남기는 헤더 모드 — 절충안 B (은은한 블루 그라데이션 + 부드러운 테두리) */
+#header .bottom.searchBarOnly {
+	height: auto;
+	background: linear-gradient(180deg, #dce8f8 0%, #eef4fc 100%);
+	padding: 16px 0;
+	border-bottom: 1px solid #cdddf2;
+}
+
+#header .bottom.searchBarOnly .search_wrap {
+	position: relative;
+	left: auto;
+	bottom: auto;
+	transform: none;
+	margin: 0 auto;
+	padding: 8px 14px;
+	border: 1.5px solid #2b5c96;
+	box-shadow: 0 4px 14px rgba(21, 71, 130, 0.08);
+}
+
+/* 기존 배너 문구(:before, :after) 숨김 */
+#header .bottom.searchBarOnly:before,
+#header .bottom.searchBarOnly:after {
+	display: none;
+}
+
+
+/* 검색창이 아래로 튀어나오지 않으므로 본문 상단 여백 축소 */
+.container:has(#header_bottom.searchBarOnly) > section {
+	margin-top: 36px;
+}
+
+/* select 커스텀 스타일 (최신 크롬/엣지 지원) */
+#header .search_wrap select,
+#header .search_wrap select::picker(select) {
+	appearance: base-select;
+}
+
+/* 닫혀 있을 때 select 박스 */
+#header .search_wrap select {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	width: 100%;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: #243b59;
+	font-size: 17px;
+	font-weight: 500;
+	padding: 4px 6px 4px 2px;
+	cursor: pointer;
+}
+
+/* 오른쪽 화살표 아이콘 (열릴 때 부드럽게 회전) */
+#header .search_wrap select::picker-icon {
+	color: #154782;
+	font-size: 13px;
+	transition: transform 0.2s;
+}
+
+#header .search_wrap select:open::picker-icon {
+	transform: rotate(180deg);
+}
+
+/* 펼쳐지는 드롭다운 목록 박스 */
+#header .search_wrap select::picker(select) {
+	border: 1px solid #e1e8f1;
+	border-radius: 14px;
+	padding: 6px;
+	margin-top: 12px;
+	background: #ffffff;
+	box-shadow: 0 12px 28px rgba(20, 42, 74, 0.14);
+}
+
+/* 목록 안의 각 항목(option) */
+#header .search_wrap select option {
+	padding: 9px 14px;
+	border-radius: 8px;
+	font-size: 15px;
+	font-weight: 500;
+	color: #142a4a;
+	background: transparent;
+	cursor: pointer;
+	transition: background-color 0.15s, color 0.15s;
+}
+
+/* 마우스 올렸을 때 */
+#header .search_wrap select option:hover {
+	background-color: #eef4ff;
+	color: #154782;
+}
+
+/* 선택된 항목 */
+#header .search_wrap select option:checked {
+	background-color: #154782;
+	color: #ffffff;
+	font-weight: 700;
+}
+
+/* 선택 항목 앞 기본 체크표시 색 맞추기 */
+#header .search_wrap select option::checkmark {
+	color: #ffffff;
+	font-size: 13px;
+}
+
+/* '지역 선택', '숙소 유형 선택' 안내 문구 */
+#header .search_wrap select option:disabled {
+	color: #9aa7b8;
+	font-size: 13px;
+}
+
+/* 페이지 이동 시 부드러운 페이드 전환 */
+@view-transition {
+	navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.3s;
+}
+
+@media (max-width: 600px) {
+	#header .bottom.searchBarOnly {
+		padding: 12px 0 14px;
+	}
+	.container:has(#header_bottom.searchBarOnly) > section {
+		margin-top: 24px;
+	}
+}
+
 /* 모바일 화면 대응 (600px 이하) */
 @media (max-width: 600px) {
     .rev_right_bottom {

@@ -2,7 +2,7 @@
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="c"
     uri="http://java.sun.com/jsp/jstl/core" %>
-
+<script type="text/javascript" src="js/searchBar_header_bottom.js"></script>
 <%-- ★ 수정 : CSS 경로에 contextPath 적용 --%>
 <link rel="stylesheet" href="style/passChangeForm.css">
 

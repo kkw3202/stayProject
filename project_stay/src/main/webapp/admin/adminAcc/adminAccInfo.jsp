@@ -2,7 +2,7 @@
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
-<script type="text/javascript" src="js/none_header_bottom.js" defer></script>
+<script type="text/javascript" src="js/none_header_bottom.js"></script>
 <link rel="stylesheet" href="style/adminAcc.css">
 
 <div class="admin-acc-wrap">

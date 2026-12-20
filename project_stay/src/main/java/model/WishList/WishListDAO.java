@@ -159,35 +159,88 @@ public class WishListDAO {
 			}catch(Exception e) {e.printStackTrace(); }
 		}
 	}	
-	// 한 숙소를 찜 회원의 리스트에 추가하는 메서드
+	// 한 숙소를 찜 회원의 리스트에 추가하는 메서드 (26년 12월 19일 수정 - 중복 방지)
 	public void addWishList(String user_email, int acc_code){
-			
-			User_change uc = new User_change();
-			int user_code = uc.email_to_code(user_email);
-			
-			Connection con = null;
-			PreparedStatement pstmt = null;
-			ResultSet rs = null;
-	
-			try {
-				con = Util.getConnection();
-	
-				String sql = "insert into wishlist values (null,?,?)";
-				pstmt = con.prepareStatement(sql);
+
+		User_change uc = new User_change();
+		int user_code = uc.email_to_code(user_email);
+
+		Connection con = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+
+		int count = 0;
+
+		try {
+			con = Util.getConnection();
+
+			// 이미 찜한 숙소인지 확인하는 단계
+			String sql = "select count(*) from wishlist where user_code = ? and acc_code = ?";
+			// 실행객체 생성
+			pstmt = con.prepareStatement(sql);
+			// ?에 매핑
+			pstmt.setInt(1, user_code);
+			pstmt.setInt(2, acc_code);
+			// 실행
+			rs = pstmt.executeQuery();
+
+			if(rs.next()) {
+				count = rs.getInt(1);
+			}
+
+			rs.close();
+			pstmt.close();
+
+			// count가 0일 때(찜한 내역이 없을 때)만 인서트 실행
+			if(count == 0) {
+				String sql02 = "insert into wishlist values (null,?,?)";
+				// 실행객체 생성
+				pstmt = con.prepareStatement(sql02);
+				// ?에 매핑
 				pstmt.setInt(1, user_code);
 				pstmt.setInt(2, acc_code);
-				
+				// 데이터베이스 실행
 				pstmt.executeUpdate();
-				
-			}catch(Exception e) {
-				e.printStackTrace();
-				System.out.println("찜 추가 실패!");
-			}finally {
-				try {
-					if(con != null) con.close();
-					if(rs != null) rs.close();
-					if(pstmt != null) pstmt.close();				
-				}catch(Exception e) {e.printStackTrace();}
+			} else {
+				System.out.println("이미 찜한 숙소입니다!");
 			}
+
+		}catch(Exception e) {
+			e.printStackTrace();
+			System.out.println("찜 추가 실패!");
+		}finally {
+			try {
+				if(rs != null) rs.close();
+				if(pstmt != null) pstmt.close();
+				if(con != null) con.close();
+			}catch(Exception e) {e.printStackTrace();}
+		}
+	}
+
+	// 숙소 페이지에서 acc_code로 찜 해제하는 메서드(이미 찜 되어 있는 경우)
+	public void deleteWishByAcc(String user_email, int acc_code) {
+		User_change uc = new User_change();
+		int user_code = uc.email_to_code(user_email);
+
+		Connection con = null;
+		PreparedStatement pstmt = null;
+
+		try {
+			con = Util.getConnection();
+			String sql = "delete from wishlist where user_code = ? and acc_code = ?";
+			pstmt = con.prepareStatement(sql);
+			pstmt.setInt(1, user_code);
+			pstmt.setInt(2, acc_code);
+			pstmt.executeUpdate();
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			try {
+				if (pstmt != null) pstmt.close();
+				if (con != null) con.close();
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
 	}
 }

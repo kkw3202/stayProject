@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<script type="text/javascript" src="js/searchBar_header_bottom.js"></script>
 <link rel="stylesheet" href="style/inquiryWrite.css"/>
 <%-- 1:1게시판 글쓰기 --%>
 <div class="boardwrap">

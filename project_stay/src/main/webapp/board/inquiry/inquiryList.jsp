@@ -3,6 +3,7 @@
 <%@ page import = "DBPKG.Util" %>
 <%@ taglib prefix = "c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<script type="text/javascript" src="js/searchBar_header_bottom.js"></script>
 <link rel="stylesheet" href="style/inquiryList.css"/>
 <section>
 <%-- 1:1게시판 --%>
@@ -26,7 +27,7 @@
 
 		<%-- 관리자가 아니면서 일반회원인 경우에만 글쓰기/내가 쓴 글보기 버튼 보임 --%>
 		<c:if test="${sessionScope.user_email ne 'admin@naver.com' && not empty sessionScope.user_email}">
-			<input type="button" class="btn-write" onclick="location.href='index.jsp?section=board/inquiry/inquiryWriteForm.jsp'" value="글쓰기"/>
+			<input type="button" class="btn-write" onclick="location.href='index.jsp?section=board/	nquiry/inquiryWriteForm.jsp'" value="글쓰기"/>
 			<input type="button" class="btn_all ${searchType eq 'my_name' ? 'active' : ''}" 
 				onclick="location.href='inquiryListProc.do?searchType=my_name'" value="내가 쓴 글보기"/>
 		</c:if>
@@ -58,7 +59,7 @@
 					<c:choose>
 						<%-- 1. 로그인 안 한 경우 => 경고문 + 로그인 페이지로 이동 --%>
 						<c:when test="${empty sessionScope.user_email}">
-							<a href="javascript:alert('로그인이 필요합니다.'); location.href='index.jsp?section=user/loginForm.jsp#mainContent'">${ilist.inq_title}</a>
+							<a href="javascript:alert('로그인이 필요합니다.'); location.href='index.jsp?section=user/loginForm.jsp'">${ilist.inq_title}</a>
 						</c:when>
 				
 						<%-- 2. 관리자이거나 글 작성자 본인인 경우 --%>

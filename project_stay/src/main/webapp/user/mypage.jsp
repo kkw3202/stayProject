@@ -3,7 +3,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <link rel="stylesheet" href="style/mypage.css"/>
 
-<script type="text/javascript" src="js/none_header_bottom.js" defer></script>
+<script type="text/javascript" src="js/none_header_bottom.js"></script>
 <section>
 
 	<div class="mypage_container">

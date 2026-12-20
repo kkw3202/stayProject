@@ -2,6 +2,7 @@
     pageEncoding="UTF-8" import = "java.util.*"%>
 <%@ page import = "DBPKG.Util" %>
 <%@ taglib prefix = "c" uri="http://java.sun.com/jsp/jstl/core" %>
+<script type="text/javascript" src="js/searchBar_header_bottom.js"></script>
 <link rel="stylesheet" href="style/inquiryList.css"/>
 
 

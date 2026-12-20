@@ -3,7 +3,7 @@
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <%@ page import="java.util.UUID" %>
 <link rel="stylesheet" href="style/adminCustomer.css" />
-<script type="text/javascript" src="js/none_header_bottom.js" defer></script>
+<script type="text/javascript" src="js/none_header_bottom.js"></script>
 <%
 	if (session.getAttribute("adminCustomerCsrf") == null) {
 	    session.setAttribute("adminCustomerCsrf",

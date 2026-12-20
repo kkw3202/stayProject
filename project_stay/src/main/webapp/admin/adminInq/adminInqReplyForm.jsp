@@ -5,7 +5,7 @@
 
 <link rel="stylesheet"
       href="${pageContext.request.contextPath}/style/adminInq.css">
-<script type="text/javascript" src="js/none_header_bottom.js" defer></script>
+<script type="text/javascript" src="js/none_header_bottom.js"></script>
 <div class="admin-inq-wrap">
 
     <!-- 1. 페이지 제목 -->

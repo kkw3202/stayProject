@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<script type="text/javascript" src="js/searchBar_header_bottom.js"></script>
 <link rel="stylesheet" href="style/inquiryUpdate.css"/>
 
 <%-- 1:1게시글 작성했던 글 수정하기) --%>

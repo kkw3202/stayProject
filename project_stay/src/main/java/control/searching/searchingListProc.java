@@ -94,6 +94,7 @@ public class searchingListProc extends HttpServlet {
 		
 		request.setAttribute("city_name", city_name);
 		request.setAttribute("acc_type", acc_type);
+		request.setAttribute("acc_name", acc_name); 
 		request.setAttribute("book_checkin_date", book_checkin_date);
 		request.setAttribute("book_checkout_date", book_checkout_date);
 		request.setAttribute("orderBy", orderBy);

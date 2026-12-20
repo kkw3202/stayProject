@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<script type="text/javascript" src="js/searchBar_header_bottom.js"></script>
 <link rel="stylesheet" href="style/searchList.css"/>
 <!-- 히든 -->
 <div>
@@ -78,9 +79,10 @@
 							<li class="city_name">${sa_arr.city_name }</li>
 							<li class="avg_rating">${sa_arr.prt_avg_rating } <span>(${sa_arr.cnt_reviews }명)</span></li>
 							
+							<%-- 찜하기 수정버전(찜추가/삭제 중복 방지) --%>
 							<li class="wish_btn">
 								<input type="hidden" value="${sa_arr.acc_code}" class="num_cnt">
-								<button type="button" onclick="${empty sessionScope.user_email ? 'pleasJoin();' : 'location.href=\'wishListAddcon.do?acc_code=' += sa_arr.acc_code += '\''}"></button> <!-- 찜 추가 버튼 -->
+								<button type="button" onclick="${empty sessionScope.user_email ? 'pleasJoin();' : 'toggleWish(this, ' += sa_arr.acc_code += ');'}"></button> <!-- 찜 추가/해제 버튼 -->
 							</li>
 								<li class="acc_facility">
 									<div>
@@ -132,6 +134,23 @@
 	function pleasJoin(){
 		alert("찜 기능은 로그인 후 이용 가능합니다");
 		location.href = "index.jsp?section=user/loginForm.jsp";
+	}
+	
+	// 찜 추가 / 해제 함수
+	function toggleWish(btn, acc_code) {
+		if (btn.classList.contains("wished")) {
+			if (confirm("찜을 해제하시겠습니까?") == false) {
+				return;
+			}
+		}
+		location.href = "wishListAddcon.do?acc_code=" + acc_code
+				+ "&accList=accList"  // 숙소목록에서 이동하였다는 표시 넘김
+				+ "&book_checkin_date=${book_checkin_date}"
+				+ "&book_checkout_date=${book_checkout_date}"
+				+ "&city_name=${city_name}"
+				+ "&acc_type=${acc_type}"
+				+ "&acc_name=${acc_name}"
+				+ "&orderBy=${orderBy}";
 	}
 	
 	function filtering_room_capacity(){

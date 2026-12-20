@@ -11,7 +11,7 @@ section {
 
 .boardwrap {
 	width: min(1100px, calc(100% - 40px));
-	margin: 0 auto 80px;
+	margin: 80px auto 80px; 
 	padding: 42px 44px 48px;
 	background: #fff;
 	border: 1px solid #e6ebf3;
@@ -22,7 +22,7 @@ section {
 }
 
 .boardwrap h3 {
-	margin: 0 0 9px;
+	margin: 0 0 40px; 
 	font-size: 28px;
 	font-weight: 800;
 	color: #103b74;

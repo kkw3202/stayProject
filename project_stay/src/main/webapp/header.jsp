@@ -16,7 +16,7 @@
 			<c:choose>
 				<c:when test="${not empty sessionScope.user_email and sessionScope.user_email != 'admin@naver.com'}">		
 					<a href="mypageInfoProc.do">마이페이지</a>
-					<a href="inquiryListProc.do#mainContent">1:1 문의</a>	
+					<a href="inquiryListProc.do">1:1 문의</a>	
 					<c:forTokens items="${sessionScope.user_email }" delims="@" varStatus="index" var="name">
 						<c:if test="${index.count == 1 }">
 							<span class="whoAreYou">${name } 님</span>
@@ -35,10 +35,10 @@
 				</c:when>
 				
 				<c:otherwise>
-					<a href="index.jsp?section=guest/guestLogin.jsp#mainContent">비회원 예약조회</a>
-					<a href="index.jsp?section=user/joinForm.jsp#mainContent">회원가입</a>
-					<a href="index.jsp?section=user/loginForm.jsp#mainContent">로그인</a>
-					<a href="inquiryListProc.do#mainContent">1:1 문의</a>
+					<a href="index.jsp?section=guest/guestLogin.jsp">비회원 예약조회</a>
+					<a href="index.jsp?section=user/joinForm.jsp">회원가입</a>
+					<a href="index.jsp?section=user/loginForm.jsp">로그인</a>
+					<a href="inquiryListProc.do">1:1 문의</a>
 				</c:otherwise>
 			</c:choose>
 			

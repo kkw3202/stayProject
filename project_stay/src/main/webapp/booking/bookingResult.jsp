@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<script type="text/javascript" src="js/searchBar_header_bottom.js"></script>
 <link rel="styleSheet" href="style/bookResult.css">
 <section class="bookresult_page">
 	<c:set var="brdto" value="${brdto }"/>

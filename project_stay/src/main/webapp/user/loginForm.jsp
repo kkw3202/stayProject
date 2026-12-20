@@ -2,6 +2,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%-- index.jsp에서 include하는 화면이므로 html/head/body 태그를 중복 작성하지 않습니다. --%>
+<script type="text/javascript" src="js/searchBar_header_bottom.js"></script>
 <link rel="stylesheet" href="${pageContext.request.contextPath}/style/login_style.css">
 <section>
 <div class="login-page">

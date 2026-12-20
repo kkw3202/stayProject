@@ -7,8 +7,7 @@
 <link rel="stylesheet"
       href="${pageContext.request.contextPath}/style/adminCustomer.css?v=4" />
 <script type="text/javascript"
-        src="${pageContext.request.contextPath}/js/none_header_bottom.js"
-        defer></script>
+        src="${pageContext.request.contextPath}/js/none_header_bottom.js"></script>
 
 <%
     if (session.getAttribute("adminCustomerCsrf") == null) {

@@ -2,6 +2,7 @@
     pageEncoding="UTF-8"%>
 <!-- 1108 추가분 -->
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<script type="text/javascript" src="js/searchBar_header_bottom.js"></script>
 <link rel="stylesheet" href="style/acc_info.css">
 <link rel="stylesheet" href="style/acc_info_modal_legacy.css">
 
@@ -28,7 +29,8 @@
 				<p class="avg_rating">${pdto.prt_avg_rating }</p>
 			</div>
 			<div class="right">
-				<button type="button" onclick="${empty sessionScope.user_email ? 'pleasJoin();' : 'location.href=\'wishListAddcon.do?acc_code=' += pdto.acc_code += '\''}"  class="wish_btn"></button> <!-- 찜 추가 버튼 -->
+				<%-- 찜버튼 수정(26년 12월 19일) --%>
+				<button type="button" onclick="${empty sessionScope.user_email ? 'pleasJoin();' : 'toggleWish(' += pdto.acc_code += ');'}" class="wish_btn"></button> <!-- 찜 추가 버튼 -->
 				<c:set var="low" value="999999999999"/>
 				<c:forEach items="${rdto_arr }" var="rdto" varStatus="stat">
 					<c:if test="${rdto.room_price<low}">
@@ -179,6 +181,20 @@
 			roomCardImgs[i].addEventListener('click',()=>{
 				show_modal(i);
 			});
+		}
+		
+		// 찜버튼 함수
+		function toggleWish(acc_code) {
+			let isWish = ${is_wish==true};
+			if(isWish == true) {
+				if(confirm("찜을 해제하시겠습니까?") == false) {
+					return;
+				}
+			}
+			location.href = "wishListAddcon.do?acc_code=" + acc_code 
+				// 날짜 데이터도 같이 넘겨야 함
+				+ "&book_checkin_date=${book_checkin_date}"
+				+ "&book_checkout_date=${book_checkout_date}";
 		}
 		
 	</script>

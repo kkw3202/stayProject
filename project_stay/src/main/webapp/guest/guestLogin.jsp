@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<script type="text/javascript" src="js/searchBar_header_bottom.js"></script>
 <!-- 비회원 로그인 == 예약번호와 전화번호를 입력받고, 해당하는 예약 하나만 조회가능 -->
 <link rel="stylesheet" href="${pageContext.request.contextPath}/style/guestLogin.css">
 <section>
