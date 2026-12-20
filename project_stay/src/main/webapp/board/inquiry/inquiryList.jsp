@@ -27,7 +27,7 @@
 
 		<%-- 관리자가 아니면서 일반회원인 경우에만 글쓰기/내가 쓴 글보기 버튼 보임 --%>
 		<c:if test="${sessionScope.user_email ne 'admin@naver.com' && not empty sessionScope.user_email}">
-			<input type="button" class="btn-write" onclick="location.href='index.jsp?section=board/	nquiry/inquiryWriteForm.jsp'" value="글쓰기"/>
+			<input type="button" class="btn-write" onclick="location.href='index.jsp?section=board/inquiry/inquiryWriteForm.jsp'" value="글쓰기"/>
 			<input type="button" class="btn_all ${searchType eq 'my_name' ? 'active' : ''}" 
 				onclick="location.href='inquiryListProc.do?searchType=my_name'" value="내가 쓴 글보기"/>
 		</c:if>

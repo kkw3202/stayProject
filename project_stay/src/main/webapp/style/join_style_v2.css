@@ -1,93 +1,121 @@
 @charset "utf-8";
+/* 머물:多 회원가입 전용 CSS */
 
 .join-page, .join-page * {
-	box-sizing: border-box !important
+	box-sizing: border-box !important;
 }
 
 .join-page {
 	width: 100%;
-	padding: 45px 18px 60px;
-	background: #f6f9fd;
-	color: #102e56;
-	font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif
+	padding: 45px 18px 65px;
+	background: #f5f8fc;
+	color: #102b50;
+	font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif;
 }
 
 .join-page .join-layout {
 	width: min(100%, 980px);
-	min-height: 565px;
+	min-height: 640px;
 	margin: 0 auto;
 	display: grid;
-	grid-template-columns: 36% 64%;
+	grid-template-columns: 37% 63%;
 	background: #fff;
-	border: 1px solid #e8eef6;
 	border-radius: 17px;
 	overflow: hidden;
-	box-shadow: 0 10px 32px rgba(23, 55, 98, .10)
+	box-shadow: 0 12px 35px rgba(15, 43, 82, .10);
 }
 
 .join-page .join-visual {
 	position: relative;
-	min-height: 565px;
-	padding: 35px 32px;
-	background: linear-gradient(180deg, rgba(238, 246, 255, .95) 0%,
-		rgba(238, 246, 255, .85) 23%, rgba(22, 70, 129, .10) 24%,
-		rgba(8, 39, 83, .30) 100%), url('../image/bana1.jpg') center/cover
-		no-repeat;
-	display: flex;
-	flex-direction: column;
-	justify-content: space-between
+	min-height: 640px;
+	background: linear-gradient(180deg,
+		rgba(9, 45, 91, 0.58) 0%,
+		rgba(9, 45, 91, 0.32) 42%,
+		rgba(9, 45, 91, 0.05) 75%,
+		rgba(5, 32, 68, 0.25) 100%),
+		url('../image/bana1.jpg') 65% center/cover no-repeat;
 }
 
 .join-page .join-brand {
-	color: #12447f;
-	text-align: center;
-	font-size: 29px;
+	position: absolute;
+	z-index: 1;
+	top: 44px;
+	left: 36px;
+	right: 36px;
+	padding-bottom: 20px;
+	text-align: left;
+	color: #ffffff;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+	text-shadow: 0 2px 8px rgba(9, 45, 91, 0.55);
+}
+
+.join-page .join-brand strong {
+	display: block;
+	font-size: 28px;
 	font-weight: 900;
-	letter-spacing: -1.5px;
-	line-height: 1.3
+	letter-spacing: -1px;
 }
 
 .join-page .join-brand small {
 	display: block;
 	font-size: 11px;
 	letter-spacing: 0;
-	font-weight: 600;
-	margin-top: 8px
+	font-weight: 700;
+	margin-top: 6px;
+	opacity: 0.95;
 }
 
 .join-page .join-message {
-	color: #fff;
-	font-size: 25px;
-	line-height: 1.48;
+	position: absolute;
+	top: 145px;
+	left: 36px;
+	right: 36px;
+	margin: 0;
+	color: #ffffff;
+	font-size: 24px;
+	line-height: 1.5;
 	font-weight: 700;
-	margin: 0 0 38px;
-	text-shadow: 0 2px 10px rgba(0, 0, 0, .3)
+	text-shadow: 0 2px 10px rgba(9, 45, 91, 0.65);
+	opacity: 0;
+	animation: fadeInSimple 0.8s ease 0.2s forwards;
+}
+
+.join-page .join-message:after {
+	display: none;
+}
+
+@keyframes fadeInSimple {
+	from { opacity: 0; }
+	to { opacity: 1; }
 }
 
 .join-page .join-form-area {
 	min-width: 0;
-	padding: 28px 52px 28px
+	padding: 36px 52px 32px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
 }
 
 .join-page .join-form-area h3 {
 	margin: 0;
 	text-align: center;
-	color: #0d315e;
-	font-size: 25px;
+	color: #092d5b;
+	font-size: 27px;
 	font-weight: 800;
-	line-height: 1.35
+	line-height: 1.35;
 }
 
 .join-page .join-subtitle {
-	margin: 7px 0 23px;
+	margin: 8px 0 24px;
 	text-align: center;
-	font-size: 12px;
-	color: #74849a
+	font-size: 13px;
+	color: #718096;
 }
 
 .join-page form {
 	width: 100%;
-	margin: 0
+	margin: 0;
 }
 
 .join-page .join-table {
@@ -96,11 +124,11 @@
 	border: 0 !important;
 	border-collapse: separate !important;
 	border-spacing: 0 8px !important;
-	margin: 0 !important
+	margin: 0 !important;
 }
 
 .join-page .join-table tr {
-	height: auto !important
+	height: auto !important;
 }
 
 .join-page .join-table th, .join-page .join-table td {
@@ -112,7 +140,7 @@
 	vertical-align: middle !important;
 	text-align: left !important;
 	cursor: default !important;
-	border-radius: 0 !important
+	border-radius: 0 !important;
 }
 
 .join-page .join-table th {
@@ -121,16 +149,16 @@
 	color: #172f52 !important;
 	font-size: 12px !important;
 	font-weight: 700 !important;
-	white-space: nowrap !important
+	white-space: nowrap !important;
 }
 
 .join-page .join-table td {
 	width: auto !important;
-	min-width: 0 !important
+	min-width: 0 !important;
 }
 
 .join-page .join-table input:not([type=radio]):not([type=button]),
-	.join-page .join-table select {
+.join-page .join-table select {
 	display: block !important;
 	width: 100% !important;
 	min-width: 0 !important;
@@ -143,24 +171,23 @@
 	font-size: 12px !important;
 	color: #1e385c !important;
 	box-shadow: none !important;
-	outline: none !important
+	outline: none !important;
 }
 
 .join-page .join-table input::placeholder {
 	color: #9caabe !important;
-	font-size: 11px !important
+	font-size: 11px !important;
 }
 
-.join-page .join-table input:focus, .join-page .join-table select:focus
-	{
+.join-page .join-table input:focus, .join-page .join-table select:focus {
 	border-color: #1c5798 !important;
-	box-shadow: 0 0 0 3px rgba(24, 76, 140, .08) !important
+	box-shadow: 0 0 0 3px rgba(24, 76, 140, .08) !important;
 }
 
 .join-page .join-security {
 	display: grid !important;
 	grid-template-columns: 1fr !important;
-	gap: 6px !important
+	gap: 6px !important;
 }
 
 .join-page .join-gender {
@@ -168,7 +195,7 @@
 	align-items: center !important;
 	gap: 20px !important;
 	flex-wrap: wrap !important;
-	min-height: 35px
+	min-height: 35px;
 }
 
 .join-page .join-gender label {
@@ -178,7 +205,7 @@
 	white-space: nowrap !important;
 	font-size: 12px !important;
 	color: #1d3658 !important;
-	cursor: pointer !important
+	cursor: pointer !important;
 }
 
 .join-page .join-gender input[type=radio] {
@@ -188,16 +215,15 @@
 	min-width: 15px !important;
 	margin: 0 !important;
 	accent-color: #164781 !important;
-	display: inline-block !important
+	display: inline-block !important;
 }
 
 .join-page .join-actions {
 	padding-top: 10px !important;
-	text-align: center !important
+	text-align: center !important;
 }
 
-.join-page .join-actions .join-submit, .join-page .join-actions .join-cancel
-	{
+.join-page .join-actions .join-submit, .join-page .join-actions .join-cancel {
 	display: block !important;
 	width: 100% !important;
 	height: 40px !important;
@@ -205,28 +231,28 @@
 	font-size: 13px !important;
 	font-weight: 700 !important;
 	cursor: pointer !important;
-	margin: 0 !important
+	margin: 0 !important;
 }
 
 .join-page .join-actions .join-submit {
-	background: #12457f !important;
+	background: #114782 !important;
 	color: #fff !important;
-	border: 1px solid #12457f !important;
-	margin-bottom: 8px !important
+	border: 1px solid #114782 !important;
+	margin-bottom: 8px !important;
 }
 
 .join-page .join-actions .join-cancel {
 	background: #fff !important;
-	color: #16477d !important;
-	border: 1px solid #cbd8e7 !important
+	color: #153d70 !important;
+	border: 1px solid #cbd8e7 !important;
 }
 
 .join-page .join-actions .join-submit:hover {
-	background: #0b3261 !important
+	background: #0a3566 !important;
 }
 
 .join-page .join-actions .join-cancel:hover {
-	background: #f1f6fc !important
+	background: #f0f6ff !important;
 }
 
 .join-page span {
@@ -234,39 +260,43 @@
 	width: auto !important;
 	height: auto !important;
 	line-height: normal !important;
-	border-radius: 0 !important
+	border-radius: 0 !important;
 }
 
-@media ( max-width :760px) {
+@media (max-width: 750px) {
+	.join-page {
+		padding: 18px 12px 35px;
+	}
 	.join-page .join-layout {
-		grid-template-columns: 1fr
+		grid-template-columns: 1fr;
+		min-height: auto;
 	}
 	.join-page .join-visual {
-		min-height: 240px;
-		padding: 25px
+		min-height: 210px;
 	}
 	.join-page .join-message {
-		font-size: 21px;
-		margin: 20px 0 0
+		font-size: 19px;
+		left: 24px;
+		bottom: 20px;
 	}
 	.join-page .join-form-area {
-		padding: 30px 25px
+		padding: 30px 25px;
 	}
 }
 
-@media ( max-width :430px) {
+@media (max-width: 430px) {
 	.join-page {
-		padding: 15px 8px 35px
+		padding: 15px 8px 35px;
 	}
 	.join-page .join-form-area {
-		padding: 25px 15px
+		padding: 25px 15px;
 	}
 	.join-page .join-table th {
 		width: 90px !important;
 		font-size: 11px !important;
-		padding-right: 7px !important
+		padding-right: 7px !important;
 	}
 	.join-page .join-gender {
-		gap: 10px !important
+		gap: 10px !important;
 	}
 }

@@ -1,0 +1,97 @@
+@charset "utf-8";
+
+.legal-btn {
+	cursor: pointer;
+}
+
+/* 1. 어두운 배경 (기본 숨김) */
+.legal_modal_background {
+	display: none;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.55);
+	z-index: 9999;
+}
+
+.legal_modal_background.active {
+	display: block;
+}
+
+/* 2. 가운데 흰색 모달 창 (기본 숨김) */
+.legal-modal-box {
+	display: none;
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 10000;
+	width: min(680px, 92%);
+	max-height: 80vh;
+	background: #ffffff;
+	border-radius: 16px;
+	box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+	flex-direction: column;
+	overflow: hidden;
+	text-align: left;
+}
+
+.legal-modal-box.active {
+	display: flex;
+}
+
+/* 모달 상단 제목 영역 */
+.legal-modal-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 20px 24px;
+	background: #f4f8fe;
+	border-bottom: 1px solid #e2eaf4;
+}
+
+.legal-modal-header h3 {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 800;
+	color: #103b74;
+}
+
+/* 버튼 기본 스타일만 초기화 */
+.modal-close-btn {
+	background: none;
+	border: none;
+	padding: 0;
+	cursor: pointer;
+}
+
+/* 닫기 버튼 안의 X 스타일 */
+.modal-close-btn .btn-x {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	font-size: 15px;
+	font-weight: 700;
+	color: #5b6b82;
+	transition: background 0.2s, color 0.2s;
+}
+
+.modal-close-btn:hover .btn-x {
+	background: #e2eaf4;
+	color: #103b74;
+}
+
+/* 모달 본문 (길어지면 내부 스크롤) */
+.legal-modal-body {
+	padding: 24px;
+	overflow-y: auto;
+	white-space: pre-line;
+	font-size: 13.5px;
+	line-height: 1.75;
+	color: #334155;
+}

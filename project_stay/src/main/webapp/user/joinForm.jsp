@@ -15,10 +15,11 @@
 	<div class="join-layout">
 		<aside class="join-visual">
 			<div class="join-brand">
-				⌂ 머물:多<small>전국 주요 명소 숙소 예약 플랫폼</small>
+				<strong>⌂ 머물:多</strong>
+				<small>전국 주요 10대 명소 숙소 예약 플랫폼</small>
 			</div>
 			<p class="join-message">
-				지금,<br>머물:多와 함께<br>특별한 여행을<br>시작하세요.
+				지금, 머물:多와<br>특별한 여행을<br>시작하세요.
 			</p>
 		</aside>
 		<div class="join-form-area">
