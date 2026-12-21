@@ -326,3 +326,26 @@ section {
 		flex: 1 1 auto;
 	}
 }
+
+/* 처음 / 끝 버튼 구분 스타일 */
+.paging input[type="button"][value="처음"],
+.paging input[type="button"][value="끝"] {
+	background: #e8f0fa;
+	border-color: #a9bfd9;
+	color: #0b2858;
+}
+
+.paging input[type="button"][value="처음"] {
+	margin-right: 6px;
+}
+
+.paging input[type="button"][value="끝"] {
+	margin-left: 6px;
+}
+
+.paging input[type="button"][value="처음"]:hover,
+.paging input[type="button"][value="끝"]:hover {
+	background: #d7e5f7;
+	border-color: #15549a;
+	color: #0b2858;
+}

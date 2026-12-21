@@ -6,20 +6,24 @@ section:has(>.contaier>.search_filter) {
 	padding: 34px 18px 65px;
 }
 
-section>.contaier:has(>.search_filter) { -
-	-navy: #0b2858; -
-	-blue: #15549a; -
-	-line: #dbe5f2;
+section>.contaier:has(>.search_filter) {
+	--navy: #0b2858;
+	--blue: #15549a;
+	--line: #dbe5f2;
 	max-width: 1250px;
 	margin: 0 auto;
 	display: grid;
 	grid-template-columns: 285px minmax(0, 1fr);
-	grid-template-areas: 'heading heading' 'filter sort' 'filter results';
+	grid-template-areas:
+		'heading heading'
+		'filter sort'
+		'filter results'
+		'. paging';
 	column-gap: 22px;
 	row-gap: 18px;
 	align-items: start;
 	font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-	color: var(- -navy);
+	color: var(--navy);
 }
 
 section>.contaier:has(>.search_filter) * {
@@ -32,10 +36,11 @@ section>.contaier:has(>.search_filter) ul {
 	margin: 0;
 }
 
-section>.contaier:has(>.search_filter) p, section>.contaier:has(>.search_filter) h6
-	{
+section>.contaier:has(>.search_filter) p,
+section>.contaier:has(>.search_filter) h6 {
 	margin: 0;
 }
+
 /* 상단 */
 .contaier>.page_top {
 	grid-area: heading;
@@ -85,13 +90,14 @@ section>.contaier:has(>.search_filter) p, section>.contaier:has(>.search_filter)
 	font-weight: 800;
 	background: none;
 }
+
 /* 왼쪽 필터 */
 .contaier>.search_filter {
 	grid-area: filter;
 	width: 100%;
 	min-width: 0;
 	margin: 0;
-	border: 1px solid var(- -line);
+	border: 1px solid var(--line);
 	border-radius: 17px;
 	background: #fff;
 	box-shadow: 0 6px 20px rgba(17, 43, 82, .09);
@@ -150,16 +156,15 @@ section>.contaier:has(>.search_filter) p, section>.contaier:has(>.search_filter)
 	margin-right: 12px;
 	color: #15549a;
 }
-/* 가격 슬라이더를 넣기 전에는 장식용 가이드만 표시 */
-.contaier .search_filter_room_price_container .search_filter_room_capacity_wrap
-	{
+
+/* 가격 슬라이더 장식용 가이드 - 실제 입력칸 추가로 주석 처리 (26년 12월 21일)
+.contaier .search_filter_room_price_container .search_filter_room_capacity_wrap {
 	height: 74px;
 	position: relative;
 	padding-top: 6px;
 }
 
-.contaier .search_filter_room_price_container .search_filter_room_capacity_wrap::before
-	{
+.contaier .search_filter_room_price_container .search_filter_room_capacity_wrap::before {
 	content: '₩50,000     ~     ₩500,000';
 	display: block;
 	text-align: center;
@@ -169,8 +174,7 @@ section>.contaier:has(>.search_filter) p, section>.contaier:has(>.search_filter)
 	color: #263b5b;
 }
 
-.contaier .search_filter_room_price_container .search_filter_room_capacity_wrap::after
-	{
+.contaier .search_filter_room_price_container .search_filter_room_capacity_wrap::after {
 	content: '';
 	display: block;
 	height: 5px;
@@ -180,9 +184,47 @@ section>.contaier:has(>.search_filter) p, section>.contaier:has(>.search_filter)
 	box-shadow: -7px 0 0 2px #fff, -7px 0 0 3px #15549a, 7px 0 0 2px #fff,
 		7px 0 0 3px #15549a;
 }
+*/
 
-.contaier .search_filter_room_capacity_container .search_filter_room_capacity_wrap
-	{
+/* 가격 필터 실제 입력칸 (최소 ~ 최대) */
+.contaier .search_filter_room_price_container .search_filter_room_capacity_wrap {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.contaier .search_filter_room_price_container input[type="number"] {
+	flex: 1 1 0;
+	min-width: 0;
+	height: 38px;
+	padding: 0 8px;
+	border: 1px solid #c7d5e9;
+	border-radius: 9px;
+	background: #fafcff;
+	color: #243b60;
+	font-size: 13px;
+	outline: none;
+	appearance: textfield;
+}
+
+.contaier .search_filter_room_price_container input[type="number"]:focus {
+	border-color: #1761ad;
+	box-shadow: 0 0 0 3px #dbeaff;
+}
+
+.contaier .search_filter_room_price_container input[type="number"]::-webkit-outer-spin-button,
+.contaier .search_filter_room_price_container input[type="number"]::-webkit-inner-spin-button {
+	-webkit-appearance: none;
+	margin: 0;
+}
+
+.contaier .search_filter_room_price_container span {
+	flex: 0 0 auto;
+	color: #52627b;
+	font-weight: 700;
+}
+
+.contaier .search_filter_room_capacity_container .search_filter_room_capacity_wrap {
 	display: flex;
 	flex-direction: row-reverse;
 	justify-content: flex-end;
@@ -197,7 +239,8 @@ section>.contaier:has(>.search_filter) p, section>.contaier:has(>.search_filter)
 	cursor: pointer;
 }
 
-.contaier .search_filter_room_capacity_container input[type=checkbox] {
+.contaier .search_filter_room_capacity_container input[type="checkbox"],
+.contaier .search_filter_room_capacity_container input[type="radio"] {
 	width: 19px;
 	height: 19px;
 	margin: 0;
@@ -206,13 +249,16 @@ section>.contaier:has(>.search_filter) p, section>.contaier:has(>.search_filter)
 	flex: none;
 }
 
-.contaier .search_filter_acc_facility_container .search_filter_acc_facility_container
-	{
+.contaier .search_filter_acc_facility_container .search_filter_acc_facility_container {
+	display: flex;
+	align-items: center;
+	gap: 6px;
 	padding: 0;
 	border: 0;
 }
 
 .contaier #search_filter_acc_facility {
+	flex: 1 1 0;
 	width: 100%;
 	min-width: 0;
 	height: 43px;
@@ -229,6 +275,25 @@ section>.contaier:has(>.search_filter) p, section>.contaier:has(>.search_filter)
 	border-color: #1761ad;
 	box-shadow: 0 0 0 3px #dbeaff;
 }
+
+.contaier .search_filter_acc_facility_container button {
+	flex: 0 0 auto;
+	height: 43px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: 9px;
+	background: linear-gradient(120deg, #245c9f, #0b3068);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.contaier .search_filter_acc_facility_container button:hover {
+	filter: brightness(1.08);
+}
+
 /* 정렬 버튼 */
 .contaier>.search_btn_wrap {
 	grid-area: sort;
@@ -268,6 +333,7 @@ section>.contaier:has(>.search_filter) p, section>.contaier:has(>.search_filter)
 	content: '✓';
 	margin-right: 10px;
 }
+
 /* 결과 카드 */
 .contaier>.search_wrap {
 	grid-area: results;
@@ -381,10 +447,9 @@ section>.contaier:has(>.search_filter) p, section>.contaier:has(>.search_filter)
 	vertical-align: -1px;
 }
 
-.contaier .avg_rating span{
+.contaier .avg_rating span {
 	font-size: 12px;
 	color: #718097;
-
 }
 
 .contaier .wish_btn {
@@ -448,6 +513,7 @@ section>.contaier:has(>.search_filter) p, section>.contaier:has(>.search_filter)
 	font-size: 11px;
 	white-space: normal;
 }
+
 /* 오른쪽 가격 및 객실 버튼 */
 .contaier .acc_card_right {
 	flex: 0 0 185px;
@@ -500,88 +566,160 @@ section>.contaier:has(>.search_filter) p, section>.contaier:has(>.search_filter)
 	filter: brightness(1.1);
 }
 
-.search_acc_card.noShow{
+.search_acc_card.noShow {
 	display: none;
 }
 
-@media ( max-width :1050px) {
+/* 페이징 버튼 영역 (26년 12월 21일 추가) */
+.contaier>.paging {
+	grid-area: paging;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 18px 0 4px;
+}
+
+.contaier>.paging input[type="button"] {
+	min-width: 38px;
+	height: 38px;
+	padding: 0 12px;
+	border: 1px solid #cbdcf0;
+	border-radius: 999px;
+	background: #fff;
+	color: #102b59;
+	font-size: 14px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.contaier>.paging input[type="button"]:hover {
+	background: #edf4fd;
+	border-color: #15549a;
+	color: #15549a;
+}
+
+.contaier>.paging input[type="button"].currentPage_btn {
+	background: linear-gradient(115deg, #245c9f, #0d316a);
+	border-color: #1b4f8c;
+	color: #fff;
+}
+
+@media (max-width: 1050px) {
 	section>.contaier:has(.search_filter) {
 		grid-template-columns: 245px minmax(0, 1fr);
-		gap: 14px
+		gap: 14px;
 	}
 	.contaier .acc_card_left {
-		flex-basis: 30%
+		flex-basis: 30%;
 	}
 	.contaier .acc_card_right {
 		flex-basis: 150px;
-		padding-left: 12px !important
+		padding-left: 12px !important;
 	}
 	.contaier .room_price {
-		font-size: 19px
+		font-size: 19px;
 	}
 	.contaier .acc_name {
-		font-size: 18px
+		font-size: 18px;
 	}
 }
 
-@media ( max-width :760px) {
+@media (max-width: 760px) {
 	section>.contaier:has(.search_filter) {
 		display: flex;
-		flex-direction: column
+		flex-direction: column;
 	}
-	.contaier>.page_top, .contaier>.search_filter, .contaier>.search_btn_wrap,
-		.contaier>.search_wrap {
-		width: 100%
+	.contaier>.page_top,
+	.contaier>.search_filter,
+	.contaier>.search_btn_wrap,
+	.contaier>.search_wrap,
+	.contaier>.paging {
+		width: 100%;
 	}
 	.contaier>.page_top {
 		align-items: flex-start;
 		flex-direction: column;
-		gap: 10px
+		gap: 10px;
 	}
 	.contaier>.search_btn_wrap {
-		justify-content: flex-start
+		justify-content: flex-start;
 	}
 	.contaier .filterList {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 12px
+		gap: 12px;
 	}
 	.contaier .filterList>li {
-		border-bottom: 0
+		border-bottom: 0;
 	}
 	.contaier .search_acc_card {
-		gap: 12px
+		gap: 12px;
 	}
 }
 
-@media ( max-width :570px) {
+@media (max-width: 570px) {
 	.contaier .search_acc_card {
-		flex-direction: column
+		flex-direction: column;
 	}
 	.contaier .acc_card_left {
 		flex-basis: auto;
 		max-width: none;
-		width: 100%
+		width: 100%;
 	}
 	.contaier .acc_card_left img {
-		height: 190px
+		height: 190px;
 	}
 	.contaier .acc_card_middle {
-		flex-direction: column
+		flex-direction: column;
 	}
 	.contaier .acc_card_right_top {
-		padding-right: 45px !important
+		padding-right: 45px !important;
 	}
 	.contaier .acc_card_right {
 		flex-basis: auto;
 		border-left: 0;
 		border-top: 1px solid #dce5f0;
-		padding: 12px 0 0 !important
+		padding: 12px 0 0 !important;
 	}
 	.contaier .filterList {
-		display: block
+		display: block;
 	}
 	.contaier .acc_facility {
-		margin-top: 12px
+		margin-top: 12px;
 	}
+	.contaier>.paging {
+		gap: 4px;
+	}
+	.contaier>.paging input[type="button"] {
+		min-width: 34px;
+		height: 34px;
+		padding: 0 8px;
+		font-size: 13px;
+	}
+}
+
+/* 처음 / 끝 버튼 구분 스타일 */
+.contaier>.paging input[type="button"][value="처음"],
+.contaier>.paging input[type="button"][value="끝"] {
+	background: #e8f0fa;
+	border-color: #a9bfd9;
+	color: #0b2858;
+}
+
+.contaier>.paging input[type="button"][value="처음"] {
+	margin-right: 6px;
+}
+
+.contaier>.paging input[type="button"][value="끝"] {
+	margin-left: 6px;
+}
+
+.contaier>.paging input[type="button"][value="처음"]:hover,
+.contaier>.paging input[type="button"][value="끝"]:hover {
+	background: #d7e5f7;
+	border-color: #15549a;
+	color: #0b2858;
 }

@@ -68,6 +68,11 @@
 	<%-- 페이징 부분 --%>
 	<c:if test="${not empty wlist }">
 		<div class="paging">
+			<%-- 처음 버튼 --%>
+			<c:if test="${startPage > pageBlock}">
+				<input type="button" onclick="pageBtnFirst()" value="처음"/>
+			</c:if>
+
 			<c:if test="${startPage > pageBlock }">
 				<input type="button" onclick="pageBtn1(${startPage},${pageBlock})" value="이전"/>
 			</c:if>
@@ -86,6 +91,11 @@
 			<c:if test="${endPage < pageCount}">
 				<input type="button" onclick="pageBtn3(${startPage},${pageBlock})" value="다음"/>
 			</c:if>
+
+			<%-- 끝 버튼 --%>
+			<c:if test="${endPage < pageCount}">
+				<input type="button" onclick="pageBtnEnd(${pageCount})" value="끝"/>
+			</c:if>
 		</div>	
 	</c:if>
 </div>
@@ -97,6 +107,11 @@
 		}
 	}
 	
+	// 처음 버튼
+	function pageBtnFirst(){
+		location.href="myWishProc.do?pageNum=1";
+	}
+	
 	function pageBtn1(startPage,pageBlock){
 		location.href="myWishProc.do?pageNum="+ (startPage-pageBlock);
 	}
@@ -105,5 +120,10 @@
 	}
 	function pageBtn3(startPage,pageBlock){
 		location.href="myWishProc.do?pageNum="+ (startPage+pageBlock);
+	}
+	
+	// 끝 버튼
+	function pageBtnEnd(pageCount){
+		location.href="myWishProc.do?pageNum=" + pageCount;
 	}
 </script>

@@ -104,8 +104,14 @@
 	</table>
 	</div>
 	
-	<%-- 페이징 부분 --%>
+	<%-- 페이징 부분 (처음/끝 추가 : 26년 12월 21일) --%>
 	<div class="paging">
+		<%-- 처음 버튼 --%>
+		<c:if test="${startPage > pageBlock}">
+			<input type="button" onclick="pageBtnFirst()" value="처음"/>
+		</c:if>
+
+		<%-- 이전 버튼 --%>
 		<c:if test="${startPage > pageBlock }">
 			<input type="button" onclick="pageBtn1(${startPage},${pageBlock})" value="이전"/>
 		</c:if>
@@ -122,8 +128,14 @@
 			</c:choose>
 		</c:forEach>
 		
+		<%-- 다음 버튼 --%>
 		<c:if test="${endPage < pageCount}">
 			<input type="button" onclick="pageBtn3(${startPage},${pageBlock})" value="다음"/>
+		</c:if>
+
+		<%-- 끝 버튼 --%>
+		<c:if test="${endPage < pageCount}">
+			<input type="button" onclick="pageBtnEnd(${pageCount})" value="끝"/>
 		</c:if>
 	</div>
 
@@ -134,7 +146,7 @@
 	function pageBtn1(startPage,pageBlock){
 		let f = document.listForm;
 		let tmp = "";
-		if ("${searchType}" === "my_name") {
+		if("${searchType}" == "my_name") {
 			tmp = "my_name";
 		} else {
 			tmp = f.searchType.value;
@@ -145,9 +157,9 @@
 	function pageBtn2(i){
 		let f = document.listForm;
 		let tmp = "";
-		if ("${searchType}" === "my_name") {
+		if("${searchType}" == "my_name") {
 			tmp = "my_name";
-		} else {
+		}else {
 			tmp = f.searchType.value;
 		}
 		let num = f.keyWord.value;
@@ -157,15 +169,40 @@
 	function pageBtn3(startPage,pageBlock){
 		let f = document.listForm;
 		let tmp = "";
-		if ("${searchType}" === "my_name") {
+		if("${searchType}" == "my_name") {
 			tmp = "my_name";
-		} else {
+		}else {
 			tmp = f.searchType.value;
 		}
 		let num = f.keyWord.value;
 		location.href="inquiryListProc.do?pageNum="+ (startPage+pageBlock)+ "&searchType="+ tmp + "&keyWord="+num;
 	}
 	
+	// 처음 버튼
+	function pageBtnFirst() {
+		let f = document.listForm;
+		let tmp = "";
+		if("${searchType}" == "my_name") {
+			tmp = "my_name";
+		}else {
+			tmp = f.searchType.value;
+		}
+		let num = f.keyWord.value;
+		location.href = "inquiryListProc.do?pageNum=1&searchType=" + tmp + "&keyWord=" + num;
+	}
+	
+	// 끝 버튼
+	function pageBtnEnd(pageCount) {
+		let f = document.listForm;
+		let tmp = "";
+		if("${searchType}" === "my_name") {
+			tmp = "my_name";
+		}else {
+			tmp = f.searchType.value;
+		}
+		let num = f.keyWord.value;
+		location.href = "inquiryListProc.do?pageNum=" + pageCount + "&searchType=" + tmp + "&keyWord=" + num;
+	}
 </script>
     
     

@@ -106,9 +106,14 @@
 	</c:if>
 
 
-	<%-- 페이징 부분(마찬가지로, 리뷰가 있는 경우에만 페이지 보이기 --%>
+	<%-- 페이징 부분 --%>
 	<c:if test="${not empty rlist}">
 		<div class="paging">
+			<%-- 처음 버튼 --%>
+			<c:if test="${startPage > pageBlock }">
+				<input type="button" onclick="pageBtnFirst()" value="처음"/>
+			</c:if>
+
 			<c:if test = "${startPage > pageBlock }">
 				<input type="button" onclick="pageBtn1(${startPage},${pageBlock})" value="이전"/>
 			</c:if>
@@ -125,9 +130,13 @@
 				</c:choose>
 			</c:forEach>
 			
-			<%-- 페이징 번호 --%>
 			<c:if test = "${endPage < pageCount}">
 				<input type="button" onclick="pageBtn3(${startPage},${pageBlock})" value="다음"/>
+			</c:if>
+
+			<%-- 끝 버튼 --%>
+			<c:if test="${endPage < pageCount}">
+				<input type="button" onclick="pageBtnEnd(${pageCount})" value="끝"/>
 			</c:if>
 		</div>	
 	</c:if>
@@ -148,6 +157,11 @@
 		location.href="MyRevModProc.do?rev_code="+rev_code;
 	}
 	
+	// 처음 버튼
+	function pageBtnFirst(){
+		location.href="MyRevListProc.do?pageNum=1";
+	}
+	
 	function pageBtn1(startPage,pageBlock){
 		let f = document.acc_choice;
 		location.href="MyRevListProc.do?pageNum="+ (startPage-pageBlock);
@@ -160,6 +174,12 @@
 		let f = document.acc_choice;
 		location.href="MyRevListProc.do?pageNum="+ (startPage+pageBlock);
 	}
+	
+	// 끝 버튼
+	function pageBtnEnd(pageCount){
+		location.href="MyRevListProc.do?pageNum=" + pageCount;
+	}
+	
 	// 아직 쓰지 않은 리뷰 펼치는 함수
 	function toggleUnwrittenList(titleEl){
 		let listBox = document.getElementById("unwrittenListBox");

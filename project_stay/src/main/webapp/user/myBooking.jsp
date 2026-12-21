@@ -114,9 +114,14 @@
 		</table>
 	</c:forEach>
 	
-	<%-- 페이징 부분(마찬가지로, 리뷰가 있는 경우에만 페이지 보이기 --%>
+	<%-- 페이징 부분 --%>
 	<c:if test="${not empty mblist}">
 		<div class="paging">
+			<%-- 처음 버튼 --%>
+			<c:if test="${startPage > pageBlock }">
+				<input type="button" onclick="pageBtnFirst()" value="처음"/>
+			</c:if>
+
 			<c:if test = "${startPage > pageBlock }">
 				<input type="button" onclick="pageBtn1(${startPage},${pageBlock})" value="이전"/>
 			</c:if>
@@ -133,9 +138,13 @@
 				</c:choose>
 			</c:forEach>
 			
-			<%-- 페이징 번호 --%>
 			<c:if test = "${endPage < pageCount}">
 				<input type="button" onclick="pageBtn3(${startPage},${pageBlock})" value="다음"/>
+			</c:if>
+
+			<%-- 끝 버튼 --%>
+			<c:if test="${endPage < pageCount}">
+				<input type="button" onclick="pageBtnEnd(${pageCount})" value="끝"/>
 			</c:if>
 		</div>	
 	</c:if>
@@ -154,6 +163,11 @@
 		location.href = "myBookingProc.do?status=" + status;
 	}
 
+	// 처음 버튼
+	function pageBtnFirst(){
+		location.href="myBookingProc.do?pageNum=1&status=${status}";
+	}
+	
 	function pageBtn1(startPage, pageBlock) {
 		location.href = "myBookingProc.do?pageNum=" + (startPage - pageBlock) + "&status=${status}";
 	}
@@ -162,5 +176,10 @@
 	}
 	function pageBtn3(startPage, pageBlock) {
 		location.href = "myBookingProc.do?pageNum=" + (startPage + pageBlock) + "&status=${status}";
+	}
+	
+	// 끝 버튼
+	function pageBtnEnd(pageCount){
+		location.href="myBookingProc.do?pageNum=" + pageCount + "&status=${status}";
 	}
 </script>

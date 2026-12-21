@@ -198,7 +198,6 @@
 			</c:forEach>
 		</table>
 		
-		<%-- 페이징  --%>
 		<%-- 페이징 부분 --%>
 		<div class="paging">
 			<c:if test = "${startPage > pageBlock }">
@@ -206,22 +205,40 @@
 			</c:if>
 			
 			<%-- 페이징 번호 --%>
-			<c:forEach var="i" begin="${startPage}" end="${endPage}">
-				<%-- 현재 페이지에는 클래스 이름 넣어, 표시하기 --%>
-				<c:choose>
-					<c:when test="${i == currentPage}">
-						<input class="currentPage_btn" type="button" onclick="pageBtn2(${i})" value="${i }"/>
-					</c:when>
-					<c:otherwise>
-						<input type="button" onclick="pageBtn2(${i})" value="${i }"/>
-					</c:otherwise>
-				</c:choose>
-			</c:forEach>
-			
-			<%-- 페이징 번호 --%>
-			<c:if test = "${endPage < pageCount}">
-				<input type="button" onclick="pageBtn3(${startPage},${pageBlock})" value="다음"/>
-			</c:if>
+			<div class="paging">
+				<%-- 처음 버튼 --%>
+				<c:if test="${startPage > pageBlock}">
+					<input type="button" onclick="pageBtnFirst()" value="처음"/>
+				</c:if>
+	
+				<%-- 이전 버튼 --%>
+				<c:if test="${startPage > pageBlock}">
+					<input type="button" onclick="pageBtn1(${startPage},${pageBlock})" value="이전"/>
+				</c:if>
+				
+				<%-- 페이징 번호 --%>
+				<c:forEach var="i" begin="${startPage}" end="${endPage}">
+					<%-- 현재 페이지에는 클래스 이름 넣어, 표시하기 --%>
+					<c:choose>
+						<c:when test="${i == currentPage}">
+							<input class="currentPage_btn" type="button" onclick="pageBtn2(${i})" value="${i }"/>
+						</c:when>
+						<c:otherwise>
+							<input type="button" onclick="pageBtn2(${i})" value="${i }"/>
+						</c:otherwise>
+					</c:choose>
+				</c:forEach>
+				
+				<%-- 다음 버튼 --%>
+				<c:if test="${endPage < pageCount}">
+					<input type="button" onclick="pageBtn3(${startPage},${pageBlock})" value="다음"/>
+				</c:if>
+	
+				<%-- 끝 버튼 --%>
+				<c:if test="${endPage < pageCount}">
+					<input type="button" onclick="pageBtnEnd(${pageCount})" value="끝"/>
+				</c:if>
+			</div>
 		</div>	
 		
 		
@@ -276,6 +293,12 @@
 	}
 
 	// 페이징 함수
+	// 처음 버튼
+	function pageBtnFirst(){
+		location.href="accInfoProc.do?acc_code=${pdto.acc_code}&book_checkin_date=${book_checkin_date}"
+				+ "&book_checkout_date=${book_checkout_date}&pageNum=1#accReviewSection";
+	}
+	
 	function pageBtn1(startPage, pageBlock){
 		location.href="accInfoProc.do?acc_code=${pdto.acc_code}&book_checkin_date=${book_checkin_date}"
 				+ "&book_checkout_date=${book_checkout_date}&pageNum=" + (startPage - pageBlock) + "#accReviewSection";
@@ -287,6 +310,12 @@
 	function pageBtn3(startPage, pageBlock){
 		location.href="accInfoProc.do?acc_code=${pdto.acc_code}&book_checkin_date=${book_checkin_date}"
 				+ "&book_checkout_date=${book_checkout_date}&pageNum=" + (startPage + pageBlock) + "#accReviewSection";
+	}
+	
+	// 끝 버튼
+	function pageBtnEnd(pageCount){
+		location.href="accInfoProc.do?acc_code=${pdto.acc_code}&book_checkin_date=${book_checkin_date}"
+				+ "&book_checkout_date=${book_checkout_date}&pageNum=" + pageCount + "#accReviewSection";
 	}
 	
 	// 인라인 리뷰 작성폼 열기/닫기
