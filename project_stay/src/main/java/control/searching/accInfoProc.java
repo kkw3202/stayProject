@@ -82,10 +82,16 @@ public class accInfoProc extends HttpServlet {
 	    cal1.setTime(sd.parse(book_checkin_date));
 	    cal2.setTime(sd.parse(book_checkout_date));
 
+	    // 연도 넘어갈떄, 객실 금액 계산 마이너스 되는 거 수정함(26년 12월 22일)
 	    int day1 = cal1.get(Calendar.DAY_OF_YEAR);
 	    int day2 = cal2.get(Calendar.DAY_OF_YEAR);
-	    
+
 	    int diffDays = day2 - day1;
+
+	    if (diffDays < 0) {
+	        diffDays = diffDays + 365;
+	    }
+
 	    request.setAttribute("diffDays", diffDays);
 		// 숙박일수 ================================================================
 	    
