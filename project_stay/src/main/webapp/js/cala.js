@@ -68,7 +68,11 @@
                                      today.getMonth() != prtMonth.getMonth() ? "" : 
                                      today.getDate() == num ? "id=today" : "";
                     
-                    let selday = "day"+ year + (month+1) + num; 
+                    // let selday = "day"+ year + (month+1) + num; 
+                    // 10월 이전은 0을 붙여주기(26년 12월 22일 수정)
+                    let m = (month + 1) < 10 ? "0" + (month + 1) : (month + 1);
+					let d = num < 10 ? "0" + num : num;
+					let selday = "day" + year + m + d;
                     let dayId = "";
                     let daySelOnclick = "";
                     if (span_beforDay != "class='beforDay'"){
@@ -78,7 +82,8 @@
 
 
                     calendar[i][j]= num;
-                    result += "<td " + span_beforDay + " " + span_today +  " " + daySelOnclick + " " + dayId + ">" +calendar[i][j] +"</td>";
+                    // 아래 구문에서, span_today 삭제함 (26년 12월 22일) - 입실날짜 색깔 없어지는 현상 방지
+                    result += "<td " + span_beforDay + " " + daySelOnclick + " " + dayId + ">" +calendar[i][j] +"</td>";
                     num ++;
                 }else{
                     result += "<td></td>";

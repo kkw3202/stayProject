@@ -99,14 +99,21 @@ import model.place.placeDTO;
 			for(int i = 0; i<sa_arr.size(); i++) {
 				search_accDTO dto = sa_arr.get(i);
 				boolean pass = true;
-
+				
+				// prt_room_price("49,000") 쉼표 제거 후 int 변환
+				int roomPrice = 0;
+				
+				if(dto.getPrt_room_price() != null && !dto.getPrt_room_price().equals("")) {
+					roomPrice = Integer.parseInt(dto.getPrt_room_price().replace(",", ""));
+				}
+				
 				if(minPrice > 0) {
-					if(dto.getRoom_price() < minPrice) {
+					if(roomPrice < minPrice) {
 						pass = false;
 					}
 				}
 				if(maxPrice > 0) {
-					if(dto.getRoom_price() > maxPrice) {
+					if(roomPrice > maxPrice) {
 						pass = false;
 					}
 				}

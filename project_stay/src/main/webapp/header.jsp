@@ -56,7 +56,7 @@
 					<div class="city">
 					<img alt="핀 이미지" src="image/ping.svg" class="search_bar_img">
 						<select name="city_name"> <!-- 칼럼 명 변경후 재확인 필요. -->
-							<option ${city_name eq null ? "selected='selected'" : "" } disabled="disabled" value="">지역 선택</option>
+							<option ${city_name eq null ? "selected='selected'" : "" } value="">지역 선택</option>  <%-- disabled 삭제함(전체선택가능 하도록 수정) --%>
 							<option ${city_name eq "서울" ? "selected='selected'" : "" } value="서울">서울</option>
 							<option ${city_name eq "부산" ? "selected='selected'" : "" } value="부산">부산</option>
 							<option ${city_name eq "제주" ? "selected='selected'" : "" } value="제주">제주</option>
@@ -93,7 +93,7 @@
 					<div class="type">
 						<img alt="호텔" src="image/bilding.svg" class="search_bar_img">
 						<select name="acc_type"> <!-- 칼럼 명 변경후 재확인 필요. -->
-							<option ${acc_type eq null ? "selected='selected'" : "" } disabled="disabled" value="">숙소 유형 선택</option>
+							<option ${acc_type eq null ? "selected='selected'" : "" } value="">숙소 유형 선택</option>  <%-- disabled 삭제함(전체선택가능 하도록 수정) --%>
 							<option ${acc_type eq "호텔" ? "selected='selected'" : "" } value="호텔">호텔</option>
 							<option ${acc_type eq "모텔" ? "selected='selected'" : "" } value="모텔">모텔</option>
 							<option ${acc_type eq "펜션" ? "selected='selected'" : "" } value="펜션">펜션</option>
@@ -123,7 +123,7 @@
 		if(${book_checkin_date != null && is_index != true}) day_show.innerText = prt_book_checkin_date + " - " + prt_book_checkout_date;
 		
 		function formatDate(date) {
-	        let year = date.substring(0, 4);
+	        let year = date.substring(2, 4);  // 2026 -> 26으로 바꿈(모바일 잘림 현상 방지)
 	        let month = date.substring(4, 6);
 	        let day = date.substring(6, 8);
 	        return year + "." + month + "." + day;
